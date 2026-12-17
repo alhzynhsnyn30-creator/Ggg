@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو الواجهات — هابات روبلوكس بصورتك وألوانك</title>
+<style>
+:root{--bg:#0a0a0e;--panel:#12121a;--panel2:#191922;--txt:#e8e8ee;--dim:#9a9aa8;--acc:#dc2a2e;--acc2:#ff5a5f;--line:#262633}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(10px,3vw,22px)}
+header{text-align:center;padding:clamp(12px,4vw,26px) 0 6px}
+header h1{margin:0;font-size:clamp(1.3rem,4.5vw,2rem)}
+header h1 b{color:var(--acc)}
+header .sub{color:var(--dim);font-size:clamp(.8rem,2.6vw,.95rem);margin-top:6px}
+nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;margin:clamp(12px,3vw,20px) 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab-btn{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:9px clamp(10px,2.5vw,18px);border-radius:10px;cursor:pointer;font-size:clamp(.82rem,2.6vw,.95rem);white-space:nowrap;transition:.2s}
+.tab-btn.on{background:var(--panel2);color:var(--txt);border-color:var(--acc)}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,3vw,22px)}
+.panel.on{display:block}
+h2{font-size:clamp(1.05rem,3.5vw,1.4rem);margin:0 0 8px}
+h3{font-size:clamp(.95rem,3vw,1.15rem);margin:18px 0 6px}
+.desc{color:var(--dim);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;margin-top:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.82rem;color:var(--dim)}
+input[type=text],input[type=number],select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:8px 10px;font-size:.9rem;width:100%}
+textarea{direction:ltr;text-align:left;unicode-bidi:plaintext}
+input[type=color]{width:44px;height:30px;padding:1px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+input[type=range]{width:100%}
+.check{display:flex;align-items:center;gap:7px;font-size:.86rem;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.act{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:9px 16px;border-radius:10px;cursor:pointer;font-size:.9rem;transition:.2s;margin:4px 3px 0 0}
+.act:hover{border-color:var(--acc)}
+.act-main{background:linear-gradient(135deg,var(--acc),#8f1a1d);border-color:transparent}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stage{margin-top:14px;text-align:center;background:#000;border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage canvas{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto}
+canvas.portrait{max-height:60vh;width:auto}
+.stage video{max-width:100%;border-radius:8px;display:none;margin:8px auto 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:.8rem}
+.chip button{background:none;border:none;color:var(--acc);cursor:pointer;font-size:.9rem;padding:0}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pal button{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.82rem;color:var(--txt);cursor:pointer}
+.pal i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal-ov[hidden]{display:none !important}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:860px;width:100%;max-height:86vh;overflow:auto;padding:16px}
+.modal textarea{min-height:320px;font-family:Consolas,monospace;font-size:.78rem;white-space:pre}
+.note{background:var(--panel2);border-right:3px solid var(--acc);border-radius:8px;padding:10px 12px;font-size:.85rem;margin-top:10px}
+ol.gd li{margin:8px 0;font-size:.92rem}
+.ok-msg{color:#4ade80;font-size:.82rem;margin-top:6px;display:none}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.85rem}
+table td,table th{border:1px solid var(--line);padding:7px 9px;text-align:right}
+table th{color:var(--acc)}
+
+/* ═══ المعاينة الحية ═══ */
+.ui-stage{position:relative;aspect-ratio:16/9;max-width:100%;background:#050507;border-radius:10px;overflow:hidden;direction:ltr;min-height:220px}
+.tpl{position:absolute;inset:0;display:none}
+.tpl.on{display:block}
+.p-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#131318}
+.p-dim{position:absolute;inset:0;background:#000}
+.p-wtitle{position:absolute;left:3%;top:6%;color:#eee;font-weight:800;font-size:clamp(.7rem,2.2vw,1.05rem);text-shadow:0 1px 6px #000}
+.p-wctrl{position:absolute;right:2.5%;top:5%;display:flex;gap:6px}
+.p-wctrl span{width:clamp(20px,4vw,30px);height:clamp(20px,4vw,30px);background:rgba(10,10,13,var(--glass));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:clamp(.6rem,1.8vw,.85rem);color:#eee;cursor:pointer;border:1px solid rgba(255,255,255,.12)}
+.p-wctrl span:hover{border-color:var(--acc)}
+.p-sb{position:absolute;left:2.5%;top:14%;width:21%;min-width:96px;background:rgba(10,10,13,var(--glass));border:1px solid var(--acc);border-radius:var(--rad);padding:6px}
+.p-pill{background:rgba(18,18,24,.92);border:1px solid rgba(255,255,255,.14);border-radius:calc(var(--rad) - 4px);color:#ddd;font-size:clamp(.55rem,1.7vw,.8rem);padding:7px 9px;margin-top:6px;cursor:pointer;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-pill:first-child{margin-top:0}
+.p-pill:hover{border-color:var(--acc);color:#fff}
+.p-bars{position:absolute;left:26%;top:11%;right:2.5%;display:flex;flex-direction:column;gap:8px}
+.p-bar{background:rgba(10,10,13,var(--glass));border:1px solid rgba(255,255,255,.14);border-radius:var(--rad);color:#eee;font-size:clamp(.6rem,1.9vw,.9rem);padding:clamp(6px,1.6vw,11px) clamp(8px,2vw,14px);text-align:right}
+.p-disc{border-color:var(--acc);cursor:pointer;font-weight:700}
+.p-disc:hover{box-shadow:0 0 14px var(--acc)}
+.p-disc b{float:left;font-style:normal}
+.p-chip{position:absolute;left:6%;top:13%;display:flex;align-items:center;gap:10px}
+.p-logo{width:clamp(26px,5vw,40px);height:clamp(26px,5vw,40px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid var(--acc);color:var(--acc);font-size:clamp(.7rem,2.4vw,1rem);background:rgba(0,0,0,.55)}
+.p-title{font-weight:800;color:var(--acc);font-size:clamp(1rem,3.4vw,1.7rem);text-shadow:0 0 12px var(--acc)}
+.p-ver{color:#bbb;font-size:clamp(.55rem,1.6vw,.75rem)}
+.p-und{height:2px;background:var(--acc);box-shadow:0 0 8px var(--acc);margin-top:3px}
+.p-bar2{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:flex;gap:10px}
+.p-btn2{background:rgba(12,12,16,.85);border:1.5px solid var(--acc);color:#eee;border-radius:var(--rad);padding:clamp(5px,1.4vw,9px) clamp(14px,4vw,30px);font-size:clamp(.65rem,2vw,.9rem);cursor:pointer}
+.p-btn2:hover{box-shadow:0 0 14px var(--acc)}
+.p-av{position:absolute;right:3%;top:6%;width:12%;min-width:64px;background:rgba(10,10,13,var(--glass));border:1.5px solid var(--acc);border-radius:var(--rad);padding:5px;text-align:center}
+.p-avim{width:100%;aspect-ratio:1;border-radius:calc(var(--rad) - 4px);background:#1a1a22 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--acc);font-weight:800;font-size:clamp(.8rem,3vw,1.4rem)}
+.p-avname{color:#ccc;font-size:clamp(.5rem,1.5vw,.7rem);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-panel{position:absolute;right:4%;top:32%;width:26%;min-width:130px;background:rgba(8,8,10,var(--glass));border:1.5px solid var(--acc);border-radius:10px;padding:8px;backdrop-filter:blur(6px)}
+.p-panel-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;min-width:230px;max-width:85%;background:rgba(8,8,10,var(--glass));border:1.5px solid var(--acc);border-radius:12px;padding:8px}
+.p-ph{color:var(--acc);font-size:clamp(.6rem,1.8vw,.8rem);font-weight:700;text-align:center;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:5px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.p-ph u{color:#eee;text-decoration:none;cursor:pointer;font-size:.9em}
+.p-row{background:rgba(20,20,26,.9);border:1px solid rgba(255,255,255,.14);border-radius:7px;color:#ddd;font-size:clamp(.55rem,1.7vw,.78rem);padding:6px 8px;margin-top:5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-row:hover{border-color:var(--acc);color:#fff;transform:translateX(-2px)}
+.p-foot{background:rgba(12,12,16,.9);border:1px solid var(--acc);border-radius:8px;color:#eee;font-size:clamp(.55rem,1.7vw,.78rem);padding:6px 8px;margin-top:7px;text-align:center;cursor:pointer}
+.p-foot:hover{box-shadow:0 0 12px var(--acc)}
+
+/* حركات التشغيل */
+@keyframes eL{from{transform:translateX(-46px);opacity:0}to{transform:none;opacity:1}}
+@keyframes eR{from{transform:translateX(46px);opacity:0}to{transform:none;opacity:1}}
+@keyframes eD{from{transform:translateY(-26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes eU{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ePop{from{transform:translate(-50%,-50%) scale(.05);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes eUnd{from{width:0}to{width:100%}}
+@keyframes eFade{from{opacity:0}to{opacity:1}}
+.tpl.go .p-sb{animation:eL .45s cubic-bezier(.2,.8,.2,1) both}
+.tpl.go .p-bars{animation:eR .45s cubic-bezier(.2,.8,.2,1) .06s both}
+.tpl.go .p-wctrl{animation:eD .4s .1s both}
+.tpl.go .p-chip{animation:eL .45s cubic-bezier(.2,.8,.2,1) both}
+.tpl.go .p-bar2{animation:eU .45s cubic-bezier(.2,.8,.2,1) .08s both}
+.tpl.go .p-av{animation:eD .4s .12s both}
+.tpl.go .p-panel{animation:eR .45s cubic-bezier(.2,.8,.2,1) both}
+.tpl.go .p-panel-c{animation:ePop .5s cubic-bezier(.2,.9,.25,1.15) both}
+.tpl.go .p-und{animation:eUnd .9s .15s both}
+@media (max-width:640px){.p-sb{min-width:84px}.p-chip{left:4%}.p-panel-c{min-width:200px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🎬 استوديو <b>الانترو والواجهات</b> — هابات روبلوكس بصورتك</h1>
+  <div class="sub">تاب الانترو: فيديو افتتاحية سينمائي + كود Lua — تاب الواجهة: هاب روبلوكس بصورتك وألوانك — وكلهم كود جاهز يشتغل على طول.</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn on" data-tab="intro">🎬 الانترو</button>
+  <button class="tab-btn" data-tab="build">🪟 الواجهة</button>
+  <button class="tab-btn" data-tab="guide">📖 الدليل</button>
+</nav>
+
+<!-- ═══ تاب الانترو ═══ -->
+<section class="panel on" id="tab-intro">
+  <h2>🎬 مولد الانترو</h2>
+  <p class="desc">انترو سينمائي زي ما اتفقنا: لوجو دائري بيتمايل، عنوان بيكتب حرف-حرف، جزيئات صاعدة، شريط تحميل، وتلاشي في الآخر. شغّل المعاينة، سجّل فيديو WebM للتيك توك، أو انسخ كود Lua يحط فوق سكربتك في روبلوكس ويشتغل على طول.</p>
+  <div class="grid">
+    <div class="field"><label>قالب جاهز</label><select id="i-preset">
+      <option value="axis">AXIS — أحمر سينمائي</option>
+      <option value="gold">ذهبي فخم</option>
+      <option value="neon">نيون أزرق</option>
+      <option value="hacker">هاكر أخضر</option>
+      <option value="violet">بنفسجي</option>
+      <option value="clean">أبيض نضيف</option>
+    </select></div>
+    <div class="field"><label>العنوان الرئيسي</label><input type="text" id="i-title" value="AXIS V"></div>
+    <div class="field"><label>السطر الفرعي</label><input type="text" id="i-sub" value="- Hub -"></div>
+    <div class="field"><label>النص السفلي</label><input type="text" id="i-foot" value="قرِبنا..."></div>
+    <div class="field"><label>اللون الأساسي</label><input type="color" id="i-acc" value="#dc2a2e"></div>
+    <div class="field"><label>اللون الثانوي</label><input type="color" id="i-acc2" value="#ff5a5f"></div>
+    <div class="field"><label>الخط</label><select id="i-font"><option value="serif">سيراف فخم</option><option value="sans">حديث</option><option value="mono">كود</option></select></div>
+    <div class="field"><label>المدة (ثانية — بلا حد أقصى)</label><input type="number" id="i-dur" value="5" min="1"></div>
+    <div class="field"><label>النسبة</label><select id="i-asp"><option value="16:9">16:9 أفقي</option><option value="9:16">9:16 تيك توك</option><option value="1:1">1:1 مربع</option></select></div>
+    <div class="field"><label>لوجو دائري (حرف)</label><input type="text" id="i-logo" value="A" maxlength="3"></div>
+    <div class="field"><label>لوجو صورة/GIF متحرك (اختياري)</label><input type="file" id="i-logoim" accept="image/*"></div>
+    <div class="field"><label>لوجو روبلوكس rbxassetid (اختياري)</label><input type="text" id="i-logoas" placeholder="rbxassetid://123456789"></div>
+    <div class="field"><label>صورة خلفية ثابتة (اختياري)</label><input type="file" id="i-img" accept="image/*"></div>
+    <div class="field"><label>صورة متحركة GIF/WebP</label><input type="file" id="i-anim" accept="image/gif,image/webp,image/apng"></div>
+    <div class="field"><label>رابط فيديو (تيك توك أو mp4 مباشر)</label><input type="text" id="i-vurl" placeholder="https://www.tiktok.com/@user/video/123..."></div>
+    <div class="field"><label>صورة الخلفية في روبلوكس rbxassetid (اختياري)</label><input type="text" id="i-imgas" placeholder="rbxassetid://123456789"></div>
+    <div class="field"><label>&nbsp;</label><button class="act" id="i-fetch" style="width:100%">⬇️ جيب الفيديو من الرابط</button></div>
+    <div class="field"><label>تعتيم الخلفية: <span id="i-dimv">55</span>%</label><input type="range" id="i-dim" min="0" max="95" value="55"></div>
+  </div>
+  <div class="row2"><span class="desc" id="i-vstat"></span></div>
+  <div class="row2">
+    <label class="check"><input type="checkbox" id="i-glow" checked> غلو</label>
+    <label class="check"><input type="checkbox" id="i-tw" checked> كتابة حرف-حرف</label>
+    <label class="check"><input type="checkbox" id="i-part" checked> جزيئات</label>
+    <label class="check"><input type="checkbox" id="i-scan"> خطوط ماسحة</label>
+    <label class="check"><input type="checkbox" id="i-flick"> وميض</label>
+    <label class="check"><input type="checkbox" id="i-shake"> اهتزاز</label>
+    <label class="check"><input type="checkbox" id="i-snd" checked> 🔊 صوت الفيديو</label>
+    <label class="check"><input type="checkbox" id="i-limg"> 🌀 اللوجو صورة بتتمايل</label>
+  </div>
+  <div class="stage">
+    <canvas id="i-cv" width="1280" height="720"></canvas>
+    <video id="i-vid" controls loop muted></video>
+  </div>
+  <div class="row2">
+    <button class="act act-main" id="i-play">▶️ تشغيل</button>
+    <button class="act" id="i-stop">⏹ إيقاف</button>
+    <button class="act" id="i-rec">🎥 تسجيل فيديو WebM</button>
+    <button class="act" id="i-dlvid" style="display:none">⬇️ تنزيل الفيديو</button>
+    <button class="act" id="i-png">🖼️ صورة PNG</button>
+    <button class="act" id="i-lua">🧾 كود Lua للانترو</button>
+    <button class="act act-main" id="i-copy">📋 نسخ كود الانترو</button>
+    <span class="desc" id="i-len"></span>
+  </div>
+  <div class="ok-msg" id="i-ok">✅ التسجيل خلص — الفيديو تحت المعاينة (وزر التحميل اشتغل)</div>
+  <div class="ok-msg" id="i-cok">✅ كود الانترو اتنسخ — الصقه فوق سكربتك في الإكزكيوتور</div>
+  <a id="i-dl" download="intro.webm" style="display:none"></a>
+  <div class="note">💡 الصورة/GIF/الفيديو اللي ترفعها أو تجيبها بالرابط بتظهر في المعاينة والفيديو المسجل. عشان الخلفية تظهر فعلًا جوا روبلوكس: ارفع الصورة على حسابك في Roblox Creator وحط <b>rbxassetid</b> في حقل «صورة الخلفية في روبلوكس» قبل النسخ — لو سبته فاضي الانترو بيشتغل بخلفية سادة.</div>
+</section>
+
+<!-- ═══ تاب الواجهة ═══ -->
+<section class="panel" id="tab-build">
+  <h2>🪟 مولد واجهات الهاب</h2>
+  <p class="desc">٣ قوالب جاهزة — كل حاجة فيها قابلة للتغيير: صورة الخلفية، الألوان، تدوير الزوايا، الأزرار، النصوص. الكود المولد LocalScript كامل يشتغل في أي إكزكيوتور.</p>
+
+  <div class="grid">
+    <div class="field"><label>القالب</label><select id="h-tpl">
+      <option value="sidebar">1) سايدبار + نسخ ديسكورد (زي صور التنين/القطة)</option>
+      <option value="cinema">2) سينمائي + أفتار + بانل (زي فيديو AXIS)</option>
+      <option value="panel">3) بانل سكربتات وسط الشاشة</option>
+    </select></div>
+    <div class="field"><label>العنوان الرئيسي</label><input type="text" id="h-title" value="AXIS Hub"></div>
+    <div class="field"><label>اللون الأساسي</label><input type="color" id="h-acc" value="#dc2a2e"></div>
+    <div class="field"><label>اللون الثانوي</label><input type="color" id="h-acc2" value="#ff5a5f"></div>
+    <div class="field"><label>تدوير الزوايا: <span id="h-radv">14</span>px</label><input type="range" id="h-rad" min="0" max="24" value="14"></div>
+    <div class="field"><label>تعتيم الخلفية: <span id="h-dimv">45</span>%</label><input type="range" id="h-dim" min="0" max="90" value="45"></div>
+    <div class="field"><label>شفافية الزجاج: <span id="h-glv">28</span>%</label><input type="range" id="h-glass" min="5" max="75" value="28"></div>
+    <div class="field"><label>صورة خلفية (معاينة من جهازك)</label><input type="file" id="h-img" accept="image/*"></div>
+    <div class="field"><label>صورة الخلفية في روبلوكس (rbxassetid)</label><input type="text" id="h-imgid" placeholder="rbxassetid://123456789"></div>
+    <div class="field t2only"><label>فيديو الخلفية في روبلوكس (rbxassetid — اختياري)</label><input type="text" id="h-vidid" placeholder="rbxassetid://987654321"></div>
+  </div>
+
+  <div class="row2">
+    <label class="check"><input type="checkbox" id="h-stroke" checked> حدود مضيئة</label>
+    <label class="check"><input type="checkbox" id="h-anim" checked> حركة الفتح</label>
+    <label class="check"><input type="checkbox" id="h-drag" checked> سحب النوافذ</label>
+  </div>
+
+  <h3>🎨 ألوان جاهزة (اضغط وغيرها بمزاجك)</h3>
+  <div class="pal" id="h-pal">
+    <button data-a="#dc2a2e" data-b="#ff5a5f"><i style="background:#dc2a2e"></i>أحمر AXIS</button>
+    <button data-a="#a86bff" data-b="#e0c8ff"><i style="background:#a86bff"></i>بنفسجي</button>
+    <button data-a="#22e0ff" data-b="#7df9ff"><i style="background:#22e0ff"></i>أزرق نيون</button>
+    <button data-a="#39ff6a" data-b="#b6ffcb"><i style="background:#39ff6a"></i>أخضر هاكر</button>
+    <button data-a="#e8b64c" data-b="#fff1c4"><i style="background:#e8b64c"></i>ذهبي فخم</button>
+    <button data-a="#ffffff" data-b="#cfcfcf"><i style="background:#fff"></i>أبيض</button>
+    <button data-a="#ff7ab8" data-b="#ffd6ea"><i style="background:#ff7ab8"></i>وردي</button>
+    <button data-a="#ffa02e" data-b="#ffd9a8"><i style="background:#ffa02e"></i>برتقالي</button>
+  </div>
+
+  <!-- حقول قالب السايدبار -->
+  <div id="grp-side">
+    <h3>🧩 إعدادات السايدبار</h3>
+    <div class="grid">
+      <div class="field"><label>عنوان أعلى النافذة</label><input type="text" id="h-wtitle" value="قائمة السكربت"></div>
+      <div class="field"><label>نص شريط حقوق الواجهة</label><input type="text" id="h-credits" value="حقوق الواجهة: AXIS"></div>
+      <div class="field"><label>رابط الديسكورد (زر النسخ)</label><input type="text" id="h-discord" value="https://discord.gg/your-invite"></div>
+    </div>
+    <div class="row2"><input type="text" id="h-newside" placeholder="مثال: 🏠 الرئيسية" style="flex:1;min-width:180px"><button class="act" id="h-addside">➕ إضافة زر</button></div>
+    <div class="chips" id="h-sides"></div>
+  </div>
+
+  <!-- حقول القالب السينمائي -->
+  <div id="grp-cinema" hidden>
+    <h3>🎬 إعدادات القالب السينمائي</h3>
+    <div class="grid">
+      <div class="field"><label>الإصدار</label><input type="text" id="h-ver" value="v2.1.0 — 2026"></div>
+      <div class="field"><label>حرف اللوجو</label><input type="text" id="h-logo" value="A" maxlength="2"></div>
+      <div class="field"><label>لوجو روبلوكس rbxassetid (اختياري)</label><input type="text" id="h-logoas" placeholder="rbxassetid://123"></div>
+      <div class="field"><label>الزر الأساسي</label><input type="text" id="h-btna" value="تنفيذ"></div>
+      <div class="field"><label>الزر الثاني (إغلاق)</label><input type="text" id="h-btnb" value="تدمير"></div>
+      <div class="field"><label>اسم الأفتار</label><input type="text" id="h-avname" value="SPOOKI"></div>
+      <div class="field"><label>صورة الأفتار rbxassetid (اختياري)</label><input type="text" id="h-avas" placeholder="rbxassetid://456"></div>
+      <div class="field"><label>صورة الأفتار من جهازك (معاينة)</label><input type="file" id="h-avim" accept="image/*"></div>
+    </div>
+    <div class="row2">
+      <label class="check"><input type="checkbox" id="h-showside" checked> لوحة السكربتات الجانبية</label>
+    </div>
+    <div id="grp-cside">
+      <div class="field"><label>عنوان اللوحة الجانبية</label><input type="text" id="h-sidet" value="AXIS PLUS" style="margin-top:8px"></div>
+      <div class="row2"><input type="text" id="h-newscr" placeholder="مثال: Aimbot: HeadLock" style="flex:1;min-width:180px"><button class="act" id="h-addscr">➕ إضافة سكربت</button></div>
+      <div class="chips" id="h-scrs"></div>
+    </div>
+  </div>
+
+  <!-- حقول قالب البانل -->
+  <div id="grp-panel" hidden>
+    <h3>📋 إعدادات البانل</h3>
+    <div class="grid">
+      <div class="field"><label>عنوان القائمة</label><input type="text" id="h-ptitle" value="قائمة السكربتات"></div>
+      <div class="field"><label>رابط الديسكورد (زر النسخ)</label><input type="text" id="h-discord2" value="https://discord.gg/your-invite"></div>
+      <div class="field"><label>نص الزر السفلي (تنفيذ)</label><input type="text" id="h-foot" value="تنفيذ"></div>
+    </div>
+    <div class="row2"><input type="text" id="h-newscr2" placeholder="مثال: Speed: x2" style="flex:1;min-width:180px"><button class="act" id="h-addscr2">➕ إضافة سكربت</button></div>
+    <div class="chips" id="h-scrs2"></div>
+  </div>
+
+  <div class="stage">
+    <div class="ui-stage" id="pv">
+      <!-- قالب 1: سايدبار -->
+      <div class="tpl on" id="tpl-sidebar">
+        <div class="p-bg" id="pv-bg"></div><div class="p-dim" id="pv-dim"></div>
+        <div class="p-wtitle" id="pv-wtitle">قائمة السكربت</div>
+        <div class="p-wctrl"><span title="إعدادات">⚙</span><span title="تصغير">—</span><span title="إغلاق">✕</span></div>
+        <div class="p-sb" id="pv-sb"></div>
+        <div class="p-bars">
+          <div class="p-bar" id="pv-credits">حقوق الواجهة: AXIS</div>
+          <div class="p-bar p-disc" id="pv-disc">نسخ الديسكورد<b>💠</b></div>
+        </div>
+      </div>
+      <!-- قالب 2: سينمائي -->
+      <div class="tpl" id="tpl-cinema">
+        <div class="p-bg" id="pv-bg2"></div><div class="p-dim" id="pv-dim2"></div>
+        <div class="p-chip">
+          <div class="p-logo" id="pv-logo">A</div>
+          <div><div class="p-title" id="pv-title2">AXIS Hub</div><div class="p-ver" id="pv-ver">v2.1.0 — 2026</div><div class="p-und"></div></div>
+        </div>
+        <div class="p-av"><div class="p-avim" id="pv-avim">A</div><div class="p-avname" id="pv-avname">SPOOKI</div></div>
+        <div class="p-panel" id="pv-panel"><div class="p-ph" id="pv-sidet">AXIS PLUS</div><div id="pv-rows"></div></div>
+        <div class="p-bar2"><button class="p-btn2" id="pv-btna">تنفيذ</button><button class="p-btn2" id="pv-btnb">تدمير</button></div>
+      </div>
+      <!-- قالب 3: بانل -->
+      <div class="tpl" id="tpl-panel">
+        <div class="p-bg" id="pv-bg3"></div><div class="p-dim" id="pv-dim3"></div>
+        <div class="p-panel-c">
+          <div class="p-ph"><span id="pv-ptitle">قائمة السكربتات</span><u title="إغلاق">✕</u></div>
+          <div id="pv-rows2"></div>
+          <div class="p-foot" id="pv-disc2">نسخ الديسكورد 💠</div>
+          <div class="p-foot" id="pv-foot" style="border-style:dashed">تنفيذ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <button class="act act-main" id="h-play">▶️ تشغيل</button>
+    <button class="act act-main" id="h-copy">📋 نسخ كود الواجهة</button>
+    <button class="act" id="h-code">🧾 عرض الكود</button>
+    <button class="act" id="h-dl">💾 تحميل .lua</button>
+    <span class="desc" id="h-len"></span>
+  </div>
+  <div class="ok-msg" id="h-cok">✅ كود الواجهة اتنسخ — الصقه في LocalScript في StarterGui أو فوق سكربتك في الإكزكيوتور</div>
+  <div class="note">💡 الصورة اللي ترفعها من جهازك بتظهر في المعاينة بس. عشان تظهر فعلًا جوا روبلوكس: ارفع الصورة على حسابك في Roblox Creator وخذ <b>rbxassetid</b> وحطه في الحقل المخصص قبل النسخ — لو سبته فاضي الكود هيستخدم خلفية بلون سادة بدل الصورة (شغل مضمون برضه).</div>
+</section>
+
+<!-- ═══ تاب الدليل ═══ -->
+<section class="panel" id="tab-guide">
+  <h2>📖 الدليل — من الصورة للواجهة الشغالة</h2>
+  <ol class="gd">
+    <li><b>الانترو:</b> اختار قالب جاهز (AXIS أحمر / ذهبي / نيون / هاكر / بنفسجي / أبيض) وعدّل العنوان والنصوص والمدة، شغّل المعاينة بزر ▶️، وسجّل فيديو WebM للتيك توك/اليوتيوب، أو انسخ كود Lua. ولوجو الدايرة: سيبه حرف، أو ارفع له <b>صورة/GIF متحركة</b> وفعّل «🌀 اللوجو صورة بتتمايل» — بيلف يمين وشمال وفوق وتحت في المعاينة والفيديو المسجل وفي كود روبلوكس كمان (عشان يظهر في روبلوكس حط <b>rbxassetid</b> للوجو). خلفية الانترو: صورة ثابتة، GIF بفريمات، أو فيديو من رابط تيك توك/mp4 بزر «⬇️ جيب الفيديو»، وخيار <b>🔊 صوت الفيديو</b> بيسجل جوا الـWebM كمان. المدة بلا حد أقصى — 20 أو 60 أو دقيقة.</li>
+    <li><b>كود الانترو في روبلوكس:</b> زر «📋 نسخ كود الانترو» بينسخ فورًا — الصقه في <b>LocalScript</b> جوا StarterGui أو <b>فوق</b> سكربتك في الإكزكيوتور: الانترو يشتغل الأول وبعد ما يخلص سكربتك يبدأ من نفس المكان.</li>
+    <li><b>اختار القالب في تاب الواجهة:</b> «سايدبار» زي صور التنين والقطة (أزرار دائرية + حقوق الواجهة + نسخ ديسكورد)، «سينمائي» زي فيديو AXIS (لوجو + زرين + أفتار + بانل سكربتات)، أو «بانل» قائمة وسط الشاشة.</li>
+    <li><b>غيّر براحتك:</b> الصورة من جهازك للمعاينة، والألوان من البالتة أو من منتقي اللون، وتدوير الزوايا والتعتيم وشفافية الزجاج من السلايدرات، والأزرار والنصوص من الحقول.</li>
+    <li><b>▶️ تشغيل:</b> بيعيد حركة فتح الواجهة زي ما بتظهر في روبلوكس بالظبط — كل ضغطة تعيد الحركة.</li>
+    <li><b>📋 نسخ كود الواجهة:</b> بينسخ كود Lua كامل فورًا — الصقه في <b>LocalScript</b> جوا StarterGui، أو فوق سكربتك في الإكزكيوتور. الكود بيشتغل على طول: نافذة + خلفية + أزرار + حركة فتح + سحب + زر تصغير وإغلاق.</li>
+    <li><b>الصورة جوا روبلوكس:</b> ارفع الصورة على حسابك في Roblox Creator (الأصول → Image) وخذ الـrbxassetid وحطه في حقل «صورة الخلفية في روبلوكس» قبل النسخ. بدون id الكود بيشتغل بخلفية بلون سادة — مفيش أي حاجة بتبوظ.</li>
+    <li><b>اربط أوامرك:</b> في أول الكود لاقي <code>onAction</code> و<code>onMainA</code> و<code>onMainB</code> — دي الأماكن المعلّمة اللي تحط أوامرك الحقيقية جواها. زر «نسخ الديسكورد» بينسخ الرابط بالكليبورد بتاع الإكزكيوتور (setclipboard/toclipboard) ولو مش متاح بيطلع رسالة بدل ما يبوظ.</li>
+    <li><b>التشفير:</b> ولّد كودك هنا، وحطه في «المعشق الدماء / الخزنة» في صندوق الأدوات بتاعنا لو عايز تحميه بطبقات.</li>
+  </ol>
+  <div class="tbl-wrap"><table>
+    <tr><th>القالب</th><th>زي</th><th>عناصره</th></tr>
+    <tr><td>سايدبار</td><td>صور التنين/القطة</td><td>زرار دائرية شمال + حقوق الواجهة + نسخ ديسكورد + ⚙—✕</td></tr>
+    <tr><td>سينمائي</td><td>فيديو AXIS Hub</td><td>لوجو + عنوان + زرين + كارت أفتار + بانل سكربتات</td></tr>
+    <tr><td>بانل</td><td>قائمة وسط الشاشة</td><td>قائمة سكربتات + نسخ ديسكورد + زر تنفيذ + ✕</td></tr>
+  </table></div>
+  <div class="note">⚠️ بصراحة: الأكواد دي LocalScript بتعرض واجهة جوا اللعبة. استخدمها في محتواك وألعابك واختباراتك — استخدامها للاستغلال في ألعاب تانية ضد قواعد روبلوكس وممكن يجيب حسابك بان، وده مسؤوليتك مش مسؤوليتنا.</div>
+</section>
+
+<div class="modal-ov" id="modal" hidden>
+  <div class="modal">
+    <h2 id="m-title">🧾 الكود المولد</h2>
+    <textarea id="m-code" readonly></textarea>
+    <div class="row2">
+      <button class="act act-main" id="m-copy">📋 نسخ</button>
+      <button class="act" id="m-dl">💾 تحميل .lua</button>
+      <button class="act" id="m-close">إغلاق</button>
+    </div>
+    <div class="ok-msg" id="m-ok">✅ اتنسخ</div>
+  </div>
+</div>
+</div>
+
+<script>
+/*__HGEN_START*/
+window.__HGEN = (function () {
+  "use strict";
+  function lq(s) {
+    return '"' + String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n") + '"';
+  }
+  function hex2rgb(h) {
+    h = String(h || "#dc2a2e").replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function hubLua(c) {
+    var acc = hex2rgb(c.accent), acc2 = hex2rgb(c.accent2 || c.accent);
+    var tpl = c.template || "sidebar";
+    var radius = Math.max(0, Math.min(28, Number(c.radius) || 14));
+    var dark = Math.max(0, Math.min(0.92, (Number(c.dim) || 45) / 100));
+    var glass = Math.max(0.05, Math.min(0.8, (Number(c.glass) || 28) / 100));
+    var L = [];
+    function w(s) { L.push(s); }
+
+    w("-- ═══ واجهة هاب — مولدة من «استوديو الواجهات» ═══");
+    w("-- LocalScript جوا StarterGui — أو الصقها فوق سكربتك في الإكزكيوتور");
+    w("");
+    w('local Players = game:GetService("Players")');
+    w('local TweenService = game:GetService("TweenService")');
+    w('local UserInputService = game:GetService("UserInputService")');
+    w("");
+    w("local CFG = {");
+    w("\tTEMPLATE = " + lq(tpl) + ",");
+    w("\tTITLE = " + lq(c.title) + ",");
+    w("\tACCENT = Color3.fromRGB(" + acc[0] + ", " + acc[1] + ", " + acc[2] + "),");
+    w("\tACCENT2 = Color3.fromRGB(" + acc2[0] + ", " + acc2[1] + ", " + acc2[2] + "),");
+    w("\tTEXT = Color3.fromRGB(232, 232, 238),");
+    w("\tSUBTEXT = Color3.fromRGB(190, 190, 200),");
+    w("\tPANEL = Color3.fromRGB(10, 10, 13),");
+    w("\tBG_IMAGE = " + lq(c.imageAsset || "") + ",");
+    w("\tBG_VIDEO = " + lq(c.videoAsset || "") + ",");
+    w("\tDARKEN = " + dark + ",");
+    w("\tRADIUS = " + radius + ",");
+    w("\tGLASS = " + glass + ",");
+    w("\tSTROKE = " + !!c.stroke + ",");
+    w("\tANIM = " + !!c.anim + ",");
+    w("\tDRAG = " + !!c.drag + ",");
+    if (tpl === "sidebar") {
+      w("\tWTITLE = " + lq(c.wtitle) + ",");
+      w("\tCREDITS = " + lq(c.credits) + ",");
+      w("\tDISCORD = " + lq(c.discord) + ",");
+      w("\tSIDEBAR = {");
+      var sb = (c.sidebar && c.sidebar.length ? c.sidebar : ["🏠 الرئيسية", "ℹ️ معلومات", "⚙️ إعدادات"]);
+      for (var i = 0; i < sb.length; i++) w("\t\t" + lq(sb[i]) + ",");
+      w("\t},");
+    } else if (tpl === "cinema") {
+      w("\tVERSION = " + lq(c.version) + ",");
+      w("\tLOGO = " + lq(c.logo) + ",");
+      w("\tLOGO_IMAGE = " + lq(c.logoAsset || "") + ",");
+      w("\tMAIN_A = " + lq(c.btnA) + ",");
+      w("\tMAIN_B = " + lq(c.btnB) + ",");
+      w("\tAVATAR = " + lq(c.avatarAsset || "") + ",");
+      w("\tAVATAR_NAME = " + lq(c.avatarName) + ",");
+      w("\tSHOW_SIDE = " + !!c.showSide + ",");
+      w("\tSIDE_TITLE = " + lq(c.sideTitle) + ",");
+      w("\tSCRIPTS = {");
+      var sc = (c.scripts && c.scripts.length ? c.scripts : ["Aimbot: HeadLock", "ESP: Boxes", "Speed: x2"]);
+      for (var j = 0; j < sc.length; j++) w("\t\t" + lq(sc[j]) + ",");
+      w("\t},");
+    } else {
+      w("\tWTITLE = " + lq(c.panelTitle) + ",");
+      w("\tDISCORD = " + lq(c.discord2) + ",");
+      w("\tFOOT = " + lq(c.foot) + ",");
+      w("\tSCRIPTS = {");
+      var sc2 = (c.scripts && c.scripts.length ? c.scripts : ["Speed: x2", "Jump: x3", "TP: Waypoints"]);
+      for (var k = 0; k < sc2.length; k++) w("\t\t" + lq(sc2[k]) + ",");
+      w("\t},");
+    }
+    w("}");
+    w("");
+    w("-- ⬅️⬅️ حط أوامرك الحقيقية هنا — دي أماكنها الصحيحة");
+    w("local function onAction(name)");
+    w('\tprint("[هاب-ستوديو] زر: " .. tostring(name))');
+    w('\t-- مثال: if name == "Aimbot: HeadLock" then ... end');
+    w("end");
+    w("local function onMainA()");
+    w('\tprint("[هاب-ستوديو] تنفيذ!")');
+    w("\t-- ⬅️ كود التنفيذ الرئيسي هنا");
+    w("end");
+    w("local function onMainB()");
+    w('\tprint("[هاب-ستوديو] إغلاق!")');
+    w("end");
+    w("-- ═══════════ من هنا لتحت مش محتاج تعدل ═══════════");
+    w("");
+    w("local LP = Players.LocalPlayer");
+    w('local gui = Instance.new("ScreenGui")');
+    w('gui.Name = "HubStudioUI"');
+    w("gui.ResetOnSpawn = false");
+    w("gui.IgnoreGuiInset = true");
+    w("gui.DisplayOrder = 9990");
+    w('gui.Parent = LP:WaitForChild("PlayerGui")');
+    w("");
+    w('local root = Instance.new("Frame")');
+    w("root.Size = UDim2.fromScale(1, 1)");
+    w("root.BackgroundTransparency = 1");
+    w("root.Parent = gui");
+    w("");
+    w("-- الخلفية: صورة أو فيديو + طبقة تعتيم (بدونهم خلفية سادة شغالة)");
+    w('if CFG.BG_IMAGE ~= "" then');
+    w('\tlocal img = Instance.new("ImageLabel")');
+    w("\timg.Size = UDim2.fromScale(1, 1)");
+    w("\timg.BackgroundTransparency = 1");
+    w("\timg.Image = CFG.BG_IMAGE");
+    w("\timg.ScaleType = Enum.ScaleType.Cover");
+    w("\timg.Parent = root");
+    w('\tlocal dk = Instance.new("Frame")');
+    w("\tdk.Size = UDim2.fromScale(1, 1)");
+    w("\tdk.BackgroundColor3 = Color3.new(0, 0, 0)");
+    w("\tdk.BackgroundTransparency = 1 - CFG.DARKEN");
+    w("\tdk.BorderSizePixel = 0");
+    w("\tdk.Parent = img");
+    w('elseif CFG.BG_VIDEO ~= "" then');
+    w('\tlocal vid = Instance.new("VideoFrame")');
+    w("\tvid.Size = UDim2.fromScale(1, 1)");
+    w("\tvid.Video = CFG.BG_VIDEO");
+    w("\tvid.Looping = true");
+    w("\tvid.Playing = true");
+    w("\tvid.Volume = 0");
+    w("\tvid.BackgroundTransparency = 1");
+    w("\tvid.Parent = root");
+    w('\tlocal dk = Instance.new("Frame")');
+    w("\tdk.Size = UDim2.fromScale(1, 1)");
+    w("\tdk.BackgroundColor3 = Color3.new(0, 0, 0)");
+    w("\tdk.BackgroundTransparency = 1 - CFG.DARKEN");
+    w("\tdk.BorderSizePixel = 0");
+    w("\tdk.Parent = vid");
+    w("else");
+    w('\tlocal solid = Instance.new("Frame")');
+    w("\tsolid.Size = UDim2.fromScale(1, 1)");
+    w("\tsolid.BackgroundColor3 = Color3.fromRGB(14, 14, 19)");
+    w("\tsolid.BorderSizePixel = 0");
+    w("\tsolid.Parent = root");
+    w("end");
+    w("");
+    w("local function round(f, r)");
+    w("\tif (r or CFG.RADIUS) > 0 then");
+    w('\t\tlocal cc = Instance.new("UICorner")');
+    w("\t\tcc.CornerRadius = UDim.new(0, r or CFG.RADIUS)");
+    w("\t\tcc.Parent = f");
+    w("\tend");
+    w("end");
+    w("local function stroke(f, col, th, tr)");
+    w('\tlocal s = Instance.new("UIStroke")');
+    w("\ts.Color = col");
+    w("\ts.Thickness = th or 1.5");
+    w("\ts.Transparency = tr or 0");
+    w("\ts.ApplyStrokeMode = Enum.ApplyStrokeMode.Border");
+    w("\ts.Parent = f");
+    w("\treturn s");
+    w("end");
+    w("local function label(parent, txt, color, sz, font, align)");
+    w('\tlocal t = Instance.new("TextLabel")');
+    w("\tt.BackgroundTransparency = 1");
+    w("\tt.Size = UDim2.fromScale(1, sz or 1)");
+    w("\tt.Text = txt");
+    w("\tt.TextColor3 = color");
+    w("\tt.TextScaled = true");
+    w("\tt.Font = font or Enum.Font.GothamBold");
+    w("\tt.TextXAlignment = align or Enum.TextXAlignment.Center");
+    w("\tt.Parent = parent");
+    w("\treturn t");
+    w("end");
+    w("local function panel(pos, size, anchor)");
+    w('\tlocal f = Instance.new("Frame")');
+    w("\tf.Position = pos");
+    w("\tf.Size = size");
+    w("\tif anchor then f.AnchorPoint = anchor end");
+    w("\tf.BackgroundColor3 = CFG.PANEL");
+    w("\tf.BackgroundTransparency = CFG.GLASS");
+    w("\tf.BorderSizePixel = 0");
+    w("\tf.Parent = root");
+    w("\tround(f)");
+    w("\tif CFG.STROKE then stroke(f, CFG.ACCENT, 1.5, 0.15) end");
+    w("\treturn f");
+    w("end");
+    w("local function pill(parent, txt, h, cb)");
+    w('\tlocal b = Instance.new("TextButton")');
+    w("\tb.Size = UDim2.new(1, 0, 0, h)");
+    w("\tb.BackgroundColor3 = Color3.fromRGB(18, 18, 24)");
+    w("\tb.BackgroundTransparency = math.min(0.6, CFG.GLASS + 0.1)");
+    w("\tb.Text = txt");
+    w("\tb.TextColor3 = CFG.TEXT");
+    w("\tb.TextScaled = true");
+    w("\tb.Font = Enum.Font.GothamSemibold");
+    w("\tb.AutoButtonColor = true");
+    w("\tb.BorderSizePixel = 0");
+    w("\tb.Parent = parent");
+    w("\tround(b)");
+    w("\tlocal bs");
+    w("\tif CFG.STROKE then bs = stroke(b, Color3.fromRGB(70, 70, 84), 1, 0.25) end");
+    w("\tb.MouseEnter:Connect(function()");
+    w("\t\tif bs then bs.Color = CFG.ACCENT bs.Transparency = 0 end");
+    w("\t\tb.TextColor3 = Color3.new(1, 1, 1)");
+    w("\tend)");
+    w("\tb.MouseLeave:Connect(function()");
+    w("\t\tif bs then bs.Color = Color3.fromRGB(70, 70, 84) bs.Transparency = 0.25 end");
+    w("\t\tb.TextColor3 = CFG.TEXT");
+    w("\tend)");
+    w("\tb.MouseButton1Click:Connect(function()");
+    w("\t\ttask.spawn(function() pcall(cb, txt) end)");
+    w("\tend)");
+    w("\treturn b");
+    w("end");
+    w("local function drag(f)");
+    w("\tlocal dragging, ds, sp = false, nil, nil");
+    w("\tf.InputBegan:Connect(function(input)");
+    w("\t\tif input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then");
+    w("\t\t\tdragging = true");
+    w("\t\t\tds = input.Position");
+    w("\t\t\tsp = f.Position");
+    w("\t\t\tinput.Changed:Connect(function()");
+    w("\t\t\t\tif input.UserInputState == Enum.UserInputState.End then dragging = false end");
+    w("\t\t\tend)");
+    w("\t\tend");
+    w("\tend)");
+    w("\tUserInputService.InputChanged:Connect(function(input)");
+    w("\t\tif dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then");
+    w("\t\t\tlocal d = input.Position - ds");
+    w("\t\t\tf.Position = UDim2.new(sp.X.Scale, sp.X.Offset + d.X, sp.Y.Scale, sp.Y.Offset + d.Y)");
+    w("\t\tend");
+    w("\tend)");
+    w("end");
+    w("");
+    w("-- إشعار صغير وسط الشاشة");
+    w("local function toast(msg)");
+    w("\ttask.spawn(function()");
+    w('\t\tlocal f = Instance.new("TextLabel")');
+    w("\t\tf.AnchorPoint = Vector2.new(0.5, 0.5)");
+    w("\t\tf.Position = UDim2.new(0.5, 0, 0.5, 0)");
+    w("\t\tf.Size = UDim2.new(0.42, 0, 0.07, 0)");
+    w("\t\tf.BackgroundColor3 = CFG.PANEL");
+    w("\t\tf.BackgroundTransparency = 0.15");
+    w("\t\tf.Text = msg");
+    w("\t\tf.TextColor3 = CFG.TEXT");
+    w("\t\tf.TextScaled = true");
+    w("\t\tf.Font = Enum.Font.GothamBold");
+    w("\t\tf.BorderSizePixel = 0");
+    w("\t\tf.ZIndex = 50");
+    w("\t\tf.Parent = root");
+    w("\t\tround(f, 10)");
+    w("\t\tlocal ts");
+    w("\t\tif CFG.STROKE then ts = stroke(f, CFG.ACCENT, 1.5, 0.1) end");
+    w("\t\ttask.wait(1.4)");
+    w("\t\tTweenService:Create(f, TweenInfo.new(0.3), { TextTransparency = 1, BackgroundTransparency = 1 }):Play()");
+    w("\t\tif ts then TweenService:Create(ts, TweenInfo.new(0.3), { Transparency = 1 }):Play() end");
+    w("\t\ttask.wait(0.35)");
+    w("\t\tf:Destroy()");
+    w("\tend)");
+    w("end");
+    w("-- نسخ للكليبورد بتاع الإكزكيوتور (من غير ما يبوظ لو مش متاح)");
+    w("local function copyText(s)");
+    w("\tlocal ok = pcall(function()");
+    w("\t\tif setclipboard then setclipboard(s)");
+    w("\t\telseif toclipboard then toclipboard(s)");
+    w("\t\telse error(\"no clipboard\") end");
+    w("\tend)");
+    w('\ttoast(ok and "تم النسخ ✅" or "النسخ مش متاح في المنفذ ده")');
+    w("\treturn ok");
+    w("end");
+    w("-- زر الرجوع بعد التصغير");
+    w('local restore = Instance.new("TextButton")');
+    w("restore.AnchorPoint = Vector2.new(0, 0)");
+    w("restore.Position = UDim2.new(0.02, 0, 0.06, 0)");
+    w("restore.Size = UDim2.new(0.055, 0, 0.1, 0)");
+    w("restore.BackgroundColor3 = CFG.PANEL");
+    w("restore.BackgroundTransparency = 0.25");
+    w('restore.Text = "☰"');
+    w("restore.TextColor3 = CFG.ACCENT");
+    w("restore.TextScaled = true");
+    w("restore.Font = Enum.Font.GothamBold");
+    w("restore.BorderSizePixel = 0");
+    w("restore.Visible = false");
+    w("restore.Parent = root");
+    w("round(restore)");
+    w("if CFG.STROKE then stroke(restore, CFG.ACCENT, 1.5, 0.1) end");
+    w("restore.MouseButton1Click:Connect(function()");
+    w("\troot.Visible = true");
+    w("\trestore.Visible = false");
+    w("end)");
+    w("");
+
+    if (tpl === "sidebar") {
+      w("-- ═══ القالب: سايدبار (زي صور التنين/القطة) ═══");
+      w('local wtitle = Instance.new("TextLabel")');
+      w("wtitle.Position = UDim2.new(0.02, 0, 0.05, 0)");
+      w("wtitle.Size = UDim2.new(0.4, 0, 0.05, 0)");
+      w("wtitle.BackgroundTransparency = 1");
+      w("wtitle.Text = CFG.WTITLE");
+      w("wtitle.TextColor3 = CFG.TEXT");
+      w("wtitle.TextScaled = true");
+      w("wtitle.Font = Enum.Font.GothamBlack");
+      w("wtitle.TextXAlignment = Enum.TextXAlignment.Left");
+      w("wtitle.Parent = root");
+      w("");
+      w('local ctrl = Instance.new("Frame")');
+      w("ctrl.AnchorPoint = Vector2.new(1, 0)");
+      w("ctrl.Position = UDim2.new(0.985, 0, 0.045, 0)");
+      w("ctrl.Size = UDim2.new(0.13, 0, 0.055, 0)");
+      w("ctrl.BackgroundTransparency = 1");
+      w("ctrl.Parent = root");
+      w('local cl = Instance.new("UIListLayout")');
+      w("cl.FillDirection = Enum.FillDirection.Horizontal");
+      w("cl.HorizontalAlignment = Enum.HorizontalAlignment.Right");
+      w("cl.Padding = UDim.new(0, 6)");
+      w("cl.Parent = ctrl");
+      w("local function ctrlBtn(sym, cb)");
+      w('\tlocal b = Instance.new("TextButton")');
+      w("\tb.Size = UDim2.new(0.3, 0, 1, 0)");
+      w("\tb.BackgroundColor3 = CFG.PANEL");
+      w("\tb.BackgroundTransparency = 0.3");
+      w("\tb.Text = sym");
+      w("\tb.TextColor3 = CFG.TEXT");
+      w("\tb.TextScaled = true");
+      w("\tb.Font = Enum.Font.GothamBold");
+      w("\tb.BorderSizePixel = 0");
+      w("\tb.Parent = ctrl");
+      w("\tround(b, 8)");
+      w("\tb.MouseButton1Click:Connect(function()");
+      w("\t\ttask.spawn(function() pcall(cb) end)");
+      w("\tend)");
+      w("\treturn b");
+      w("end");
+      w('ctrlBtn("⚙", function() onAction("الإعدادات") end)');
+      w('ctrlBtn("—", function()');
+      w("\troot.Visible = false");
+      w("\trestore.Visible = true");
+      w("end)");
+      w('ctrlBtn("✕", function() gui:Destroy() end)');
+      w("");
+      w("local sb = panel(UDim2.new(0.02, 0, 0.14, 0), UDim2.new(0.21, 0, math.min(0.82, 0.1 + #CFG.SIDEBAR * 0.11), 0))");
+      w('local sblist = Instance.new("Frame")');
+      w("sblist.Position = UDim2.new(0, 8, 0.07, 0)");
+      w("sblist.Size = UDim2.new(1, -16, 0.86, 0)");
+      w("sblist.BackgroundTransparency = 1");
+      w("sblist.Parent = sb");
+      w('local sl = Instance.new("UIListLayout")');
+      w("sl.Padding = UDim.new(0, 8)");
+      w("sl.Parent = sblist");
+      w("for _, name in ipairs(CFG.SIDEBAR) do");
+      w("\tpill(sblist, name, 34, onAction)");
+      w("end");
+      w("");
+      w("local credits = panel(UDim2.new(0.26, 0, 0.1, 0), UDim2.new(0.72, 0, 0.08, 0))");
+      w("label(credits, CFG.CREDITS, CFG.TEXT, 1, nil, Enum.TextXAlignment.Right)");
+      w("");
+      w('local db = Instance.new("TextButton")');
+      w("db.Position = UDim2.new(0.26, 0, 0.19, 0)");
+      w("db.Size = UDim2.new(0.72, 0, 0.08, 0)");
+      w("db.BackgroundColor3 = CFG.PANEL");
+      w("db.BackgroundTransparency = CFG.GLASS");
+      w('db.Text = "نسخ الديسكورد  💠"');
+      w("db.TextColor3 = CFG.TEXT");
+      w("db.TextScaled = true");
+      w("db.Font = Enum.Font.GothamBold");
+      w("db.BorderSizePixel = 0");
+      w("db.Parent = root");
+      w("round(db)");
+      w("if CFG.STROKE then stroke(db, CFG.ACCENT, 1.5, 0.15) end");
+      w("db.MouseButton1Click:Connect(function()");
+      w("\ttask.spawn(copyText, CFG.DISCORD)");
+      w("end)");
+      w("");
+      w("if CFG.DRAG then");
+      w("\tdrag(sb)");
+      w("\tdrag(credits)");
+      w("\tdrag(db)");
+      w("end");
+      w("");
+      w("if CFG.ANIM then");
+      w("\twtitle.TextTransparency = 1");
+      w("\tlocal sbP = sb.Position");
+      w("\tsb.Position = UDim2.new(0.02, -50, 0.14, 0)");
+      w("\tlocal crP = credits.Position");
+      w("\tcredits.Position = UDim2.new(0.26, 60, 0.1, 0)");
+      w("\tlocal dbP = db.Position");
+      w("\tdb.Position = UDim2.new(0.26, 60, 0.19, 0)");
+      w("\tTweenService:Create(wtitle, TweenInfo.new(0.4), { TextTransparency = 0 }):Play()");
+      w("\tTweenService:Create(sb, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = sbP }):Play()");
+      w("\tTweenService:Create(credits, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = crP }):Play()");
+      w("\tTweenService:Create(db, TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = dbP }):Play()");
+      w("end");
+    } else if (tpl === "cinema") {
+      w("-- ═══ القالب: سينمائي (زي فيديو AXIS Hub) ═══");
+      w("local chip = panel(UDim2.new(0.06, 0, 0.12, 0), UDim2.new(0.34, 0, 0.13, 0))");
+      w("local logo");
+      w('if CFG.LOGO_IMAGE ~= "" then');
+      w('\tlogo = Instance.new("ImageLabel")');
+      w("\tlogo.Image = CFG.LOGO_IMAGE");
+      w("\tlogo.ScaleType = Enum.ScaleType.Fit");
+      w("else");
+      w('\tlogo = Instance.new("TextLabel")');
+      w("\tlogo.Text = CFG.LOGO");
+      w("\tlogo.TextColor3 = CFG.ACCENT");
+      w("\tlogo.TextScaled = true");
+      w("\tlogo.Font = Enum.Font.GothamBlack");
+      w("end");
+      w("logo.AnchorPoint = Vector2.new(0.5, 0.5)");
+      w("logo.Position = UDim2.new(0.14, 0, 0.5, 0)");
+      w("logo.Size = UDim2.new(0.26, 0, 0.72, 0)");
+      w("logo.BackgroundTransparency = 1");
+      w("logo.Parent = chip");
+      w('local lcorner = Instance.new("UICorner")');
+      w("lcorner.CornerRadius = UDim.new(1, 0)");
+      w("lcorner.Parent = logo");
+      w("stroke(logo, CFG.ACCENT, 2, 0)");
+      w('local tbox = Instance.new("Frame")');
+      w("tbox.Position = UDim2.new(0.3, 0, 0.16, 0)");
+      w("tbox.Size = UDim2.new(0.68, 0, 0.5, 0)");
+      w("tbox.BackgroundTransparency = 1");
+      w("tbox.Parent = chip");
+      w("label(tbox, CFG.TITLE, CFG.ACCENT, 1, Enum.Font.GothamBlack)");
+      w('local vbox = Instance.new("TextLabel")');
+      w("vbox.Position = UDim2.new(0.3, 0, 0.66, 0)");
+      w("vbox.Size = UDim2.new(0.68, 0, 0.3, 0)");
+      w("vbox.BackgroundTransparency = 1");
+      w("vbox.Text = CFG.VERSION");
+      w("vbox.TextColor3 = CFG.SUBTEXT");
+      w("vbox.TextScaled = true");
+      w("vbox.Font = Enum.Font.Gotham");
+      w("vbox.Parent = chip");
+      w('local und = Instance.new("Frame")');
+      w("und.Position = UDim2.new(0.3, 0, 0.97, 0)");
+      w("und.Size = UDim2.new(0, 0, 0.035, 0)");
+      w("und.BackgroundColor3 = CFG.ACCENT2");
+      w("und.BorderSizePixel = 0");
+      w("und.Parent = chip");
+      w("");
+      w("-- كارت الأفتار فوق يمين");
+      w('local av = panel(UDim2.new(0.985, 0, 0.05, 0), UDim2.new(0.115, 0, 0.21, 0), Vector2.new(1, 0))');
+      w('if CFG.AVATAR ~= "" then');
+      w('\tlocal ai = Instance.new("ImageLabel")');
+      w("\tai.Position = UDim2.new(0, 4, 0, 4)");
+      w("\tai.Size = UDim2.new(1, -8, 0.68, -8)");
+      w("\tai.BackgroundTransparency = 1");
+      w("\tai.Image = CFG.AVATAR");
+      w("\tai.ScaleType = Enum.ScaleType.Fit");
+      w("\tai.Parent = av");
+      w("else");
+      w("\tlabel(av, CFG.LOGO, CFG.ACCENT, 0.68)");
+      w("end");
+      w('local an = Instance.new("TextLabel")');
+      w("an.Position = UDim2.new(0, 2, 0.72, 0)");
+      w("an.Size = UDim2.new(1, -4, 0.24, 0)");
+      w("an.BackgroundTransparency = 1");
+      w("an.Text = CFG.AVATAR_NAME");
+      w("an.TextColor3 = CFG.SUBTEXT");
+      w("an.TextScaled = true");
+      w("an.Font = Enum.Font.Gotham");
+      w("an.Parent = av");
+      w("");
+      w("-- لوحة السكربتات الجانبية");
+      w("local side");
+      w("if CFG.SHOW_SIDE then");
+      w("\tside = panel(UDim2.new(0.955, 0, 0.3, 0), UDim2.new(0.24, 0, math.min(0.6, 0.1 + #CFG.SCRIPTS * 0.09), 0))");
+      w("\tside.AnchorPoint = Vector2.new(1, 0)");
+      w('\tlocal sh = Instance.new("TextLabel")');
+      w("\tsh.Size = UDim2.new(1, -12, 0.13, 0)");
+      w("\tsh.Position = UDim2.new(0, 6, 0.02, 0)");
+      w("\tsh.BackgroundTransparency = 1");
+      w("\tsh.Text = CFG.SIDE_TITLE");
+      w("\tsh.TextColor3 = CFG.ACCENT");
+      w("\tsh.TextScaled = true");
+      w("\tsh.Font = Enum.Font.GothamBlack");
+      w("\tsh.Parent = side");
+      w('\tlocal list = Instance.new("Frame")');
+      w("\tlist.Position = UDim2.new(0, 6, 0.17, 0)");
+      w("\tlist.Size = UDim2.new(1, -12, 0.8, 0)");
+      w("\tlist.BackgroundTransparency = 1");
+      w("\tlist.Parent = side");
+      w('\tlocal lay = Instance.new("UIListLayout")');
+      w("\tlay.Padding = UDim.new(0, 5)");
+      w("\tlay.Parent = list");
+      w("\tfor _, name in ipairs(CFG.SCRIPTS) do");
+      w("\t\tpill(list, name, 30, onAction)");
+      w("\tend");
+      w("end");
+      w("");
+      w("-- الزرارين تحت");
+      w('local bar = Instance.new("Frame")');
+      w("bar.AnchorPoint = Vector2.new(0.5, 1)");
+      w("bar.Position = UDim2.new(0.5, 0, 0.93, 0)");
+      w("bar.Size = UDim2.new(0.42, 0, 0.09, 0)");
+      w("bar.BackgroundTransparency = 1");
+      w("bar.Parent = root");
+      w('local layB = Instance.new("UIListLayout")');
+      w("layB.FillDirection = Enum.FillDirection.Horizontal");
+      w("layB.HorizontalAlignment = Enum.HorizontalAlignment.Center");
+      w("layB.Padding = UDim.new(0, 10)");
+      w("layB.Parent = bar");
+      w("local function mainBtn(txt, cb)");
+      w('\tlocal b = Instance.new("TextButton")');
+      w("\tb.Size = UDim2.new(0, 120, 1, 0)");
+      w("\tb.BackgroundColor3 = Color3.fromRGB(12, 12, 16)");
+      w("\tb.BackgroundTransparency = 0.15");
+      w("\tb.Text = txt");
+      w("\tb.TextColor3 = Color3.fromRGB(240, 240, 245)");
+      w("\tb.TextScaled = true");
+      w("\tb.Font = Enum.Font.GothamBlack");
+      w("\tb.BorderSizePixel = 0");
+      w("\tb.Parent = bar");
+      w("\tround(b, 8)");
+      w("\tif CFG.STROKE then stroke(b, CFG.ACCENT, 1.6, 0.1) end");
+      w("\tb.MouseButton1Click:Connect(function()");
+      w("\t\ttask.spawn(function() pcall(cb) end)");
+      w("\tend)");
+      w("\treturn b");
+      w("end");
+      w("mainBtn(CFG.MAIN_A, onMainA)");
+      w('if CFG.MAIN_B ~= "" then');
+      w("\tmainBtn(CFG.MAIN_B, onMainB)");
+      w("end");
+      w("");
+      w("if CFG.DRAG then");
+      w("\tdrag(chip)");
+      w("\tdrag(bar)");
+      w("\tif side then drag(side) end");
+      w("end");
+      w("");
+      w("if CFG.ANIM then");
+      w("\tchip.Position = UDim2.new(0.06, -30, 0.12, 0)");
+      w("\tif side then side.Position = UDim2.new(0.955, 30, 0.3, 0) end");
+      w("\tbar.Position = UDim2.new(0.5, 0, 0.99, 0)");
+      w("\tav.Position = UDim2.new(0.985, 40, 0.05, 0)");
+      w("\tTweenService:Create(chip, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.new(0.06, 0, 0.12, 0) }):Play()");
+      w("\tTweenService:Create(bar, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.new(0.5, 0, 0.93, 0) }):Play()");
+      w("\tTweenService:Create(av, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.new(0.985, 0, 0.05, 0) }):Play()");
+      w("\tTweenService:Create(und, TweenInfo.new(0.9, Enum.EasingStyle.Quint), { Size = UDim2.new(0.68, 0, 0.035, 0) }):Play()");
+      w("\tif side then TweenService:Create(side, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.new(0.955, 0, 0.3, 0) }):Play() end");
+      w("end");
+    } else {
+      w("-- ═══ القالب: بانل وسط الشاشة ═══");
+      w("local targetH = math.min(0.85, 0.16 + #CFG.SCRIPTS * 0.075)");
+      w('local win = panel(UDim2.new(0.5, 0, 0.5, 0), UDim2.new(0.36, 0, targetH, 0), Vector2.new(0.5, 0.5))');
+      w('local hrow = Instance.new("Frame")');
+      w("hrow.Size = UDim2.new(1, -10, 0.1, 0)");
+      w("hrow.Position = UDim2.new(0, 5, 0.02, 0)");
+      w("hrow.BackgroundTransparency = 1");
+      w("hrow.Parent = win");
+      w('local ht = Instance.new("TextLabel")');
+      w("ht.Size = UDim2.new(1, -30, 1, 0)");
+      w("ht.BackgroundTransparency = 1");
+      w("ht.Text = CFG.WTITLE");
+      w("ht.TextColor3 = CFG.ACCENT");
+      w("ht.TextScaled = true");
+      w("ht.Font = Enum.Font.GothamBlack");
+      w("ht.Parent = hrow");
+      w('local xb = Instance.new("TextButton")');
+      w("xb.AnchorPoint = Vector2.new(1, 0)");
+      w("xb.Position = UDim2.new(1, 0, 0, 0)");
+      w("xb.Size = UDim2.new(0.14, 0, 1, 0)");
+      w("xb.BackgroundColor3 = Color3.fromRGB(20, 20, 26)");
+      w("xb.BackgroundTransparency = 0.3");
+      w('xb.Text = "✕"');
+      w("xb.TextColor3 = CFG.TEXT");
+      w("xb.TextScaled = true");
+      w("xb.Font = Enum.Font.GothamBold");
+      w("xb.BorderSizePixel = 0");
+      w("xb.Parent = hrow");
+      w("round(xb, 8)");
+      w("xb.MouseButton1Click:Connect(function() gui:Destroy() end)");
+      w("");
+      w('local plist = Instance.new("Frame")');
+      w("plist.Position = UDim2.new(0, 6, 0.14, 0)");
+      w("plist.Size = UDim2.new(1, -12, 0.62, 0)");
+      w("plist.BackgroundTransparency = 1");
+      w("plist.Parent = win");
+      w('local pl = Instance.new("UIListLayout")');
+      w("pl.Padding = UDim.new(0, 6)");
+      w("pl.Parent = plist");
+      w("for _, name in ipairs(CFG.SCRIPTS) do");
+      w("\tpill(plist, name, 30, onAction)");
+      w("end");
+      w("");
+      w('local dfb = Instance.new("TextButton")');
+      w("dfb.Position = UDim2.new(0, 6, 0.78, 0)");
+      w("dfb.Size = UDim2.new(1, -12, 0.09, 0)");
+      w("dfb.BackgroundColor3 = CFG.PANEL");
+      w("dfb.BackgroundTransparency = math.min(0.6, CFG.GLASS + 0.1)");
+      w('dfb.Text = "نسخ الديسكورد 💠"');
+      w("dfb.TextColor3 = CFG.TEXT");
+      w("dfb.TextScaled = true");
+      w("dfb.Font = Enum.Font.GothamBold");
+      w("dfb.BorderSizePixel = 0");
+      w("dfb.Parent = win");
+      w("round(dfb)");
+      w("if CFG.STROKE then stroke(dfb, CFG.ACCENT, 1.4, 0.15) end");
+      w("dfb.MouseButton1Click:Connect(function()");
+      w("\ttask.spawn(copyText, CFG.DISCORD)");
+      w("end)");
+      w("");
+      w('local ffb = Instance.new("TextButton")');
+      w("ffb.Position = UDim2.new(0, 6, 0.885, 0)");
+      w("ffb.Size = UDim2.new(1, -12, 0.09, 0)");
+      w("ffb.BackgroundColor3 = CFG.ACCENT");
+      w("ffb.BackgroundTransparency = 0.15");
+      w("ffb.Text = CFG.FOOT");
+      w("ffb.TextColor3 = Color3.new(1, 1, 1)");
+      w("ffb.TextScaled = true");
+      w("ffb.Font = Enum.Font.GothamBlack");
+      w("ffb.BorderSizePixel = 0");
+      w("ffb.Parent = win");
+      w("round(ffb)");
+      w("ffb.MouseButton1Click:Connect(function()");
+      w("\ttask.spawn(function() pcall(onMainA) end)");
+      w("end)");
+      w("");
+      w("if CFG.DRAG then drag(win) end");
+      w("");
+      w("if CFG.ANIM then");
+      w("\tlocal winP = win.Position");
+      w("\twin.Position = UDim2.new(0.5, 0, 0.56, 0)");
+      w("\tTweenService:Create(win, TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = winP }):Play()");
+      w("end");
+    }
+
+
+    w('print("[هاب-ستوديو] الواجهة جاهزة — " .. CFG.TITLE)');
+    return L.join("\n");
+  }
+
+  var FONTS = { serif: "Enum.Font.Antique", sans: "Enum.Font.GothamBlack", mono: "Enum.Font.Code" };
+
+  function introLua(c) {
+    var acc = hex2rgb(c.accent), acc2 = hex2rgb(c.accent2), bgc = hex2rgb(c.bg);
+    return "-- ═══ انترو السكربت — مولد من استوديو AXIS ═══\n"
++ "-- حطه في LocalScript جوا StarterGui — أو الصقه فوق كود سكربتك في الإكزكيوتور\n"
++ "-- (الكود اللي تحت الكود ده هيستنى الانترو يخلص الأول — ده المطلوب عادةً)\n\n"
++ "local Players = game:GetService(\"Players\")\n"
++ "local TweenService = game:GetService(\"TweenService\")\n\n"
++ "local CFG = {\n"
++ "\tTITLE = " + lq(c.title) + ",\n"
++ "\tSUB = " + lq(c.sub) + ",\n"
++ "\tFOOT = " + lq(c.foot) + ",\n"
++ "\tDURATION = " + (Math.max(1, Number(c.dur) || 5)) + ",\n"
++ "\tACCENT = Color3.fromRGB(" + acc[0] + ", " + acc[1] + ", " + acc[2] + "),\n"
++ "\tACCENT2 = Color3.fromRGB(" + acc2[0] + ", " + acc2[1] + ", " + acc2[2] + "),\n"
++ "\tBG = Color3.fromRGB(" + bgc[0] + ", " + bgc[1] + ", " + bgc[2] + "),\n"
++ "\tIMAGE = " + lq(c.imageAsset || "") + ",\n"
++ "\tLOGO_TEXT = " + lq(c.logo) + ",\n"
++ "\tLOGO_IMAGE = " + lq(c.logoAsset || "") + ",\n"
++ "\tGLOW = " + !!c.glow + ",\n"
++ "\tTYPEWRITER = " + !!c.typewriter + ",\n"
++ "\tPARTICLES = " + !!c.particles + ",\n"
++ "}\n\n"
++ "local LP = Players.LocalPlayer\n"
++ "local gui = Instance.new(\"ScreenGui\")\n"
++ "gui.Name = \"StudioIntro\"\n"
++ "gui.ResetOnSpawn = false\n"
++ "gui.IgnoreGuiInset = true\n"
++ "gui.DisplayOrder = 9999\n"
++ "gui.Parent = LP:WaitForChild(\"PlayerGui\")\n\n"
++ "local bg = Instance.new(\"Frame\")\n"
++ "bg.Size = UDim2.fromScale(1, 1)\n"
++ "bg.BackgroundColor3 = CFG.BG\n"
++ "bg.BorderSizePixel = 0\n"
++ "bg.Parent = gui\n\n"
++ "local fades = { bg }\n"
++ "if CFG.IMAGE ~= \"\" then\n"
++ "\tlocal img = Instance.new(\"ImageLabel\")\n"
++ "\timg.Size = UDim2.fromScale(1, 1)\n"
++ "\timg.BackgroundTransparency = 1\n"
++ "\timg.Image = CFG.IMAGE\n"
++ "\timg.ScaleType = Enum.ScaleType.Cover\n"
++ "\timg.ImageTransparency = 0.2\n"
++ "\timg.Parent = bg\n"
++ "\ttable.insert(fades, img)\n"
++ "end\n\n"
++ "local function makeLabel(y, scale, font, color)\n"
++ "\tlocal t = Instance.new(\"TextLabel\")\n"
++ "\tt.AnchorPoint = Vector2.new(0.5, 0.5)\n"
++ "\tt.Position = UDim2.fromScale(0.5, y)\n"
++ "\tt.Size = UDim2.fromScale(0.86, scale)\n"
++ "\tt.BackgroundTransparency = 1\n"
++ "\tt.Text = \"\"\n"
++ "\tt.TextColor3 = color\n"
++ "\tt.TextScaled = true\n"
++ "\tt.TextTransparency = 1\n"
++ "\tt.Parent = bg\n"
++ "\treturn t\n"
++ "end\n\n"
++ "local title = makeLabel(0.44, 0.2, " + (FONTS[c.font] || "Enum.Font.Antique") + ", CFG.ACCENT)\n"
++ "local sub = makeLabel(0.58, 0.07, " + (FONTS[c.font] || "Enum.Font.Antique") + ", CFG.ACCENT2)\n"
++ "local foot = makeLabel(0.9, 0.05, " + (FONTS[c.font] || "Enum.Font.Antique") + ", CFG.ACCENT2)\n"
++ "local tStroke\n"
++ "if CFG.GLOW then\n"
++ "\ttStroke = Instance.new(\"UIStroke\")\n"
++ "\ttStroke.Color = CFG.ACCENT\n"
++ "\ttStroke.Thickness = 1.2\n"
++ "\ttStroke.Transparency = 1\n"
++ "\ttStroke.Parent = title\n"
++ "end\n\n"
++ "-- شريط التحميل السفلي\n"
++ "local bar = Instance.new(\"Frame\")\n"
++ "bar.AnchorPoint = Vector2.new(0.5, 0.5)\n"
++ "bar.Position = UDim2.fromScale(0.5, 0.955)\n"
++ "bar.Size = UDim2.fromScale(0.001, 0.004)\n"
++ "bar.BackgroundColor3 = CFG.ACCENT\n"
++ "bar.BorderSizePixel = 0\n"
++ "bar.Parent = bg\n\n"
++ "-- لوجو دائري فوق العنوان — حرف أو صورة، وبيتمايل يمين/شمال وفوق/تحت\n"
++ "local logo\n"
++ "if CFG.LOGO_IMAGE ~= \"\" then\n"
++ "\tlogo = Instance.new(\"ImageLabel\")\n"
++ "\tlogo.Image = CFG.LOGO_IMAGE\n"
++ "\tlogo.ScaleType = Enum.ScaleType.Fit\n"
++ "\ttable.insert(fades, logo)\n"
++ "else\n"
++ "\tlogo = Instance.new(\"TextLabel\")\n"
++ "\tlogo.Font = " + (FONTS[c.font] || "Enum.Font.Antique") + "\n"
++ "\tlogo.Text = CFG.LOGO_TEXT\n"
++ "\tlogo.TextColor3 = CFG.ACCENT\n"
++ "\tlogo.TextScaled = true\n"
++ "end\n"
++ "logo.AnchorPoint = Vector2.new(0.5, 0.5)\n"
++ "logo.Position = UDim2.fromScale(0.5, 0.2)\n"
++ "logo.Size = UDim2.fromScale(0.1, 0.1)\n"
++ "logo.BackgroundTransparency = 1\n"
++ "logo.Parent = bg\n"
++ "local lcorner = Instance.new(\"UICorner\")\n"
++ "lcorner.CornerRadius = UDim.new(1, 0)\n"
++ "lcorner.Parent = logo\n"
++ "local lstroke = Instance.new(\"UIStroke\")\n"
++ "lstroke.Color = CFG.ACCENT\n"
++ "lstroke.Thickness = 3\n"
++ "lstroke.Parent = logo\n"
++ "-- التمايل: دوران يمين/شمال + صعود وهبوط (تكرار مع ارتداد)\n"
++ "logo.Rotation = -16\n"
++ "TweenService:Create(logo, TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Rotation = 16 }):Play()\n"
++ "TweenService:Create(logo, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = UDim2.fromScale(0.5, 0.215) }):Play()\n\n"
++ "-- الجزيئات الصاعدة\n"
++ "if CFG.PARTICLES then\n"
++ "\ttask.spawn(function()\n"
++ "\t\tlocal t0 = os.clock()\n"
++ "\t\twhile os.clock() - t0 < CFG.DURATION do\n"
++ "\t\t\tlocal p = Instance.new(\"Frame\")\n"
++ "\t\t\tp.Size = UDim2.fromOffset(math.random(2, 5), math.random(2, 5))\n"
++ "\t\t\tp.Position = UDim2.new(math.random(), 0, 1.03, 0)\n"
++ "\t\t\tp.BackgroundColor3 = CFG.ACCENT2\n"
++ "\t\t\tp.BackgroundTransparency = 0.55\n"
++ "\t\t\tp.BorderSizePixel = 0\n"
++ "\t\t\tp.Parent = bg\n"
++ "\t\t\tTweenService:Create(p, TweenInfo.new(math.random(20, 40) / 10, Enum.EasingStyle.Linear), {\n"
++ "\t\t\t\tPosition = UDim2.new(p.Position.X.Scale + (math.random() - 0.5) * 0.12, 0, -0.06, 0),\n"
++ "\t\t\t\tBackgroundTransparency = 1\n"
++ "\t\t\t}):Play()\n"
++ "\t\t\ttask.delay(4.2, function() p:Destroy() end)\n"
++ "\t\t\ttask.wait(0.12)\n"
++ "\t\tend\n"
++ "\tend)\n"
++ "end\n\n"
++ "-- المشهد الرئيسي\n"
++ "local t0 = os.clock()\n"
++ "TweenService:Create(title, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { TextTransparency = 0 }):Play()\n"
++ "if tStroke then TweenService:Create(tStroke, TweenInfo.new(0.7), { Transparency = 0.35 }):Play() end\n"
++ "if CFG.TYPEWRITER and utf8 then\n"
++ "\tlocal n = utf8.len(CFG.TITLE) or 1\n"
++ "\tfor i = 1, n do\n"
++ "\t\tlocal a = utf8.offset(CFG.TITLE, i)\n"
++ "\t\tlocal b = (i < n) and (utf8.offset(CFG.TITLE, i + 1) - 1) or #CFG.TITLE\n"
++ "\t\ttitle.Text = string.sub(CFG.TITLE, 1, b)\n"
++ "\t\ttask.wait(CFG.DURATION * 0.26 / math.max(1, n))\n"
++ "\tend\n"
++ "else\n"
++ "\ttitle.Text = CFG.TITLE\n"
++ "end\n"
++ "TweenService:Create(sub, TweenInfo.new(0.6), { TextTransparency = 0.1 }):Play()\n"
++ "sub.Text = CFG.SUB\n"
++ "task.wait(CFG.DURATION * 0.22)\n"
++ "TweenService:Create(foot, TweenInfo.new(0.6), { TextTransparency = 0.15 }):Play()\n"
++ "foot.Text = CFG.FOOT\n"
++ "TweenService:Create(bar, TweenInfo.new(CFG.DURATION * 0.55, Enum.EasingStyle.Linear), { Size = UDim2.fromScale(0.42, 0.004) }):Play()\n"
++ "task.wait(math.max(0, CFG.DURATION - (os.clock() - t0) - 0.6))\n"
++ "TweenService:Create(bar, TweenInfo.new(0.35), { BackgroundTransparency = 1 }):Play()\n"
++ "local out = TweenInfo.new(0.5)\n"
++ "for _, o in ipairs(fades) do\n"
++ "\tpcall(function()\n"
++ "\t\tif o:IsA(\"ImageLabel\") then TweenService:Create(o, out, { ImageTransparency = 1 }):Play()\n"
++ "\t\telse TweenService:Create(o, out, { BackgroundTransparency = 1 }):Play() end\n"
++ "\tend)\n"
++ "end\n"
++ "local textFade = { title, sub, foot }\n"
++ "if CFG.LOGO_IMAGE == \"\" then table.insert(textFade, logo) end\n"
++ "for _, o in ipairs(textFade) do\n"
++ "\tpcall(function()\n"
++ "\t\tTweenService:Create(o, out, { TextTransparency = 1 }):Play()\n"
++ "\t\tlocal s = o:FindFirstChildOfClass(\"UIStroke\")\n"
++ "\t\tif s then TweenService:Create(s, out, { Transparency = 1 }):Play() end\n"
++ "\tend)\n"
++ "end\n"
++ "pcall(function() TweenService:Create(lstroke, out, { Transparency = 1 }):Play() end)\n"
++ "task.wait(0.55)\n"
++ "gui:Destroy()\n"
++ "print(\"[استوديو] الانترو خلص — كود سكربتك يبدأ من هنا\")\n";
+  }
+
+  return { hubLua: hubLua, introLua: introLua, lq: lq, hex2rgb: hex2rgb };
+})();
+/*__HGEN_END*/
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var GEN = window.__HGEN;
+
+  /* ═══ التابات ═══ */
+  document.querySelectorAll(".tab-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (x) { x.classList.remove("on"); });
+      document.querySelectorAll(".panel").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      $("tab-" + b.dataset.tab).classList.add("on");
+    });
+  });
+
+  /* ═══ الحالة ═══ */
+  var state = {
+    tpl: "sidebar",
+    side: ["🏠 الرئيسية", "ℹ️ معلومات", "⚙️ إعدادات"],
+    scripts: ["Aimbot: HeadLock", "ESP: Boxes", "Speed: x2"],
+    scripts2: ["Speed: x2", "Jump: x3", "TP: Waypoints"],
+    bgImg: "", avImg: ""
+  };
+
+  function fallbackCopyCode(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ═══ المودال ═══ */
+  function openCode(code) {
+    $("m-code").value = code;
+    $("modal").hidden = false;
+    $("m-ok").style.display = "none";
+  }
+  $("m-close").addEventListener("click", function () { $("modal").hidden = true; });
+  $("m-copy").addEventListener("click", function () {
+    navigator.clipboard.writeText($("m-code").value).then(function () {
+      $("m-ok").style.display = "block";
+    }, function () { fallbackCopyCode($("m-code").value); $("m-ok").style.display = "block"; });
+  });
+  $("m-dl").addEventListener("click", function () { dlLua($("m-code").value, "hub-studio.lua"); });
+  function dlLua(code, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([code], { type: "text/plain" }));
+    a.download = name || "hub-interface.lua";
+    a.click();
+  }
+
+  /* ═══ الكونفج من الحقول ═══ */
+  function cfg() {
+    return {
+      template: state.tpl,
+      title: $("h-title").value || "AXIS Hub",
+      accent: $("h-acc").value, accent2: $("h-acc2").value,
+      radius: Number($("h-rad").value), dim: Number($("h-dim").value), glass: Number($("h-glass").value),
+      stroke: $("h-stroke").checked, anim: $("h-anim").checked, drag: $("h-drag").checked,
+      imageAsset: ($("h-imgid").value || "").trim(), videoAsset: ($("h-vidid").value || "").trim(),
+      wtitle: $("h-wtitle").value, credits: $("h-credits").value, discord: $("h-discord").value,
+      sidebar: state.side,
+      version: $("h-ver").value, logo: $("h-logo").value, logoAsset: ($("h-logoas").value || "").trim(),
+      btnA: $("h-btna").value, btnB: $("h-btnb").value,
+      avatarAsset: ($("h-avas").value || "").trim(), avatarName: $("h-avname").value,
+      showSide: $("h-showside").checked, sideTitle: $("h-sidet").value, scripts: state.scripts,
+      panelTitle: $("h-ptitle").value, discord2: $("h-discord2").value, foot: $("h-foot").value, scripts2: state.scripts2
+    };
+  }
+  function buildLua() { return GEN.hubLua(cfg()); }
+
+  /* ═══ المعاينة الحية ═══ */
+  function renderChips(el, arr) {
+    el.innerHTML = "";
+    arr.forEach(function (x, i) {
+      var c = document.createElement("span");
+      c.className = "chip";
+      c.textContent = x;
+      var b = document.createElement("button");
+      b.textContent = "✕"; b.title = "حذف";
+      b.addEventListener("click", function () { arr.splice(i, 1); renderChips(el, arr); apply(); });
+      c.appendChild(b);
+      el.appendChild(c);
+    });
+    if (!arr.length) {
+      var e = document.createElement("span");
+      e.className = "desc";
+      e.textContent = "القائمة فاضية — الكود هيحط أزرار افتراضية";
+      el.appendChild(e);
+    }
+  }
+
+  function apply() {
+    var pv = $("pv");
+    pv.style.setProperty("--acc", $("h-acc").value);
+    pv.style.setProperty("--acc2", $("h-acc2").value);
+    pv.style.setProperty("--rad", Number($("h-rad").value) + "px");
+    pv.style.setProperty("--glass", (Number($("h-glass").value) / 100).toFixed(2));
+    var dim = Number($("h-dim").value) / 100;
+    $("pv-dim").style.opacity = dim;
+    $("pv-dim2").style.opacity = dim;
+    $("pv-dim3").style.opacity = dim;
+    var bg = state.bgImg ? 'url("' + state.bgImg + '")' : "none";
+    $("pv-bg").style.backgroundImage = bg;
+    $("pv-bg2").style.backgroundImage = bg;
+    $("pv-bg3").style.backgroundImage = bg;
+
+    /* قالب 1 */
+    $("pv-wtitle").textContent = $("h-wtitle").value;
+    $("pv-credits").textContent = $("h-credits").value;
+    var sb = $("pv-sb");
+    sb.innerHTML = "";
+    var sbItems = state.side.length ? state.side : ["🏠 الرئيسية", "ℹ️ معلومات", "⚙️ إعدادات"];
+    sbItems.forEach(function (x) {
+      var d = document.createElement("div");
+      d.className = "p-pill";
+      d.textContent = x;
+      sb.appendChild(d);
+    });
+
+    /* قالب 2 */
+    $("pv-title2").textContent = $("h-title").value;
+    $("pv-ver").textContent = $("h-ver").value;
+    $("pv-logo").textContent = $("h-logo").value;
+    $("pv-btna").textContent = $("h-btna").value;
+    $("pv-btnb").textContent = $("h-btnb").value;
+    $("pv-avname").textContent = $("h-avname").value;
+    var av = $("pv-avim");
+    if (state.avImg) { av.style.backgroundImage = 'url("' + state.avImg + '")'; av.textContent = ""; }
+    else { av.style.backgroundImage = "none"; av.textContent = $("h-logo").value; }
+    $("pv-panel").hidden = !$("h-showside").checked;
+    $("pv-sidet").textContent = $("h-sidet").value;
+    var rows = $("pv-rows");
+    rows.innerHTML = "";
+    var scrItems = state.scripts.length ? state.scripts : ["Aimbot: HeadLock", "ESP: Boxes", "Speed: x2"];
+    scrItems.forEach(function (x) {
+      var d = document.createElement("div"); d.className = "p-row"; d.textContent = x; rows.appendChild(d);
+    });
+
+    /* قالب 3 */
+    $("pv-ptitle").textContent = $("h-ptitle").value;
+    $("pv-foot").textContent = $("h-foot").value;
+    var rows2 = $("pv-rows2");
+    rows2.innerHTML = "";
+    var scr2Items = state.scripts2.length ? state.scripts2 : ["Speed: x2", "Jump: x3", "TP: Waypoints"];
+    scr2Items.forEach(function (x) {
+      var d = document.createElement("div"); d.className = "p-row"; d.textContent = x; rows2.appendChild(d);
+    });
+
+    $("h-len").textContent = "طول الكود: ~" + buildLua().length + " حرف";
+  }
+
+  /* ═══ زر التشغيل — بيعيد حركة الفتح ═══ */
+  function play() {
+    var el = $("tpl-" + state.tpl);
+    el.classList.remove("go");
+    void el.offsetWidth;
+    el.classList.add("go");
+  }
+  $("h-play").addEventListener("click", play);
+
+  /* ═══ إشعار داخل المعاينة ═══ */
+  var pvToast = null;
+  function toastPv(msg) {
+    if (pvToast) pvToast.remove();
+    pvToast = document.createElement("div");
+    pvToast.textContent = msg;
+    pvToast.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0a0d;border:1px solid " + $("h-acc").value + ';border-radius:10px;padding:8px 16px;color:#eee;font-size:.85rem;z-index:20;white-space:nowrap';
+    $("pv").appendChild(pvToast);
+    setTimeout(function () { if (pvToast) { pvToast.remove(); pvToast = null; } }, 1500);
+  }
+  function copyPlain(t) {
+    navigator.clipboard.writeText(t).then(function () { toastPv("تم النسخ ✅"); }, function () { fallbackCopyCode(t); toastPv("تم النسخ ✅"); });
+  }
+  $("pv-disc").addEventListener("click", function () { copyPlain($("h-discord").value); });
+  $("pv-disc2").addEventListener("click", function () { copyPlain($("h-discord2").value); });
+
+  /* ═══ نسخ الكود فورًا ═══ */
+  $("h-copy").addEventListener("click", function () {
+    var code = buildLua();
+    navigator.clipboard.writeText(code).then(function () {
+      $("h-cok").style.display = "block";
+      setTimeout(function () { $("h-cok").style.display = "none"; }, 2600);
+    }, function () {
+      fallbackCopyCode(code);
+      $("h-cok").style.display = "block";
+      setTimeout(function () { $("h-cok").style.display = "none"; }, 2600);
+    });
+  });
+  $("h-code").addEventListener("click", function () { openCode(buildLua()); });
+  $("h-dl").addEventListener("click", function () { dlLua(buildLua()); });
+
+  /* ═══ الربط الحي ═══ */
+  ["h-title", "h-wtitle", "h-credits", "h-ver", "h-logo", "h-btna", "h-btnb", "h-avname", "h-sidet", "h-ptitle", "h-foot"].forEach(function (id) {
+    $(id).addEventListener("input", apply);
+  });
+  $("h-rad").addEventListener("input", function () { $("h-radv").textContent = this.value; apply(); });
+  $("h-dim").addEventListener("input", function () { $("h-dimv").textContent = this.value; apply(); });
+  $("h-glass").addEventListener("input", function () { $("h-glv").textContent = this.value; apply(); });
+  ["h-stroke", "h-drag"].forEach(function (id) { $(id).addEventListener("change", apply); });
+  $("h-showside").addEventListener("change", function () {
+    $("grp-cside").hidden = !this.checked;
+    $("pv-panel").hidden = !this.checked;
+    apply();
+  });
+
+  /* البالتة */
+  document.querySelectorAll("#h-pal button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("h-acc").value = b.dataset.a;
+      $("h-acc2").value = b.dataset.b;
+      apply();
+    });
+  });
+
+  /* رفع الصور (معاينة من الجهاز) */
+  $("h-img").addEventListener("change", function () {
+    var f = this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { state.bgImg = r.result; apply(); };
+    r.readAsDataURL(f);
+  });
+  $("h-avim").addEventListener("change", function () {
+    var f = this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { state.avImg = r.result; apply(); };
+    r.readAsDataURL(f);
+  });
+
+  /* ═══ محرر القوائم ═══ */
+  $("h-addside").addEventListener("click", function () {
+    var v = $("h-newside").value.trim();
+    if (!v) return;
+    state.side.push(v);
+    $("h-newside").value = "";
+    renderChips($("h-sides"), state.side);
+    apply();
+  });
+  $("h-addscr").addEventListener("click", function () {
+    var v = $("h-newscr").value.trim();
+    if (!v) return;
+    state.scripts.push(v);
+    $("h-newscr").value = "";
+    renderChips($("h-scrs"), state.scripts);
+    apply();
+  });
+  $("h-addscr2").addEventListener("click", function () {
+    var v = $("h-newscr2").value.trim();
+    if (!v) return;
+    state.scripts2.push(v);
+    $("h-newscr2").value = "";
+    renderChips($("h-scrs2"), state.scripts2);
+    apply();
+  });
+
+  /* ═══ الانترو ═══ */
+  var ASPECTS = { "16:9": [1280, 720], "9:16": [720, 1280], "1:1": [1080, 1080] };
+  var FST = { serif: "Georgia, 'Times New Roman', serif", sans: "'Segoe UI', system-ui, sans-serif", mono: "Consolas, 'Courier New', monospace" };
+  var PRESETS = {
+    axis: { accent: "#dc2a2e", accent2: "#ff5a5f", bg: "#07070a", font: "serif", glow: 1, tw: 1, part: 1, scan: 0, flick: 0, shake: 0 },
+    gold: { accent: "#e8b64c", accent2: "#fff1c4", bg: "#0a0806", font: "serif", glow: 1, tw: 0, part: 1, scan: 0, flick: 0, shake: 0 },
+    neon: { accent: "#22e0ff", accent2: "#7df9ff", bg: "#04070d", font: "sans", glow: 1, tw: 1, part: 0, scan: 1, flick: 0, shake: 0 },
+    hacker: { accent: "#39ff6a", accent2: "#b6ffcb", bg: "#030503", font: "mono", glow: 1, tw: 1, part: 0, scan: 1, flick: 1, shake: 0 },
+    violet: { accent: "#a86bff", accent2: "#e0c8ff", bg: "#080510", font: "sans", glow: 1, tw: 0, part: 1, scan: 0, flick: 0, shake: 0 },
+    clean: { accent: "#ffffff", accent2: "#cfcfcf", bg: "#0b0b0d", font: "sans", glow: 0, tw: 0, part: 0, scan: 0, flick: 0, shake: 0 }
+  };
+  var ic = $("i-cv"), ictx = ic.getContext("2d");
+  var iState = { playing: false, t0: 0, raf: 0, bgMedia: null, particles: [], recording: false, lastRecHadAudio: false, logoMedia: null };
+  /* الصوت: AudioContext واحد — وعنصر الفيديو بيتربط بالجراف مرة واحدة (createMediaElementSource مرة واحدة لكل عنصر) */
+  var iActx = null;
+  function ensureAudio(v) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!iActx) iActx = new AC();
+      if (!v.__audSrc) {
+        v.__audSrc = iActx.createMediaElementSource(v);
+        v.__audDest = iActx.createMediaStreamDestination();
+        v.__audSrc.connect(v.__audDest);
+        v.__audSrc.connect(iActx.destination);
+      }
+      return v.__audSrc;
+    } catch (e) { return null; }
+  }
+  function stopOldMedia() {
+    if (iState.bgMedia && iState.bgMedia.kind === "video" && iState.bgMedia.video) {
+      try { iState.bgMedia.video.pause(); iState.bgMedia.video.muted = true; } catch (e) {}
+    }
+  }
+
+  function iCfg() {
+    return {
+      title: $("i-title").value || "AXIS V", sub: $("i-sub").value, foot: $("i-foot").value,
+      accent: $("i-acc").value, accent2: $("i-acc2").value, bg: "#07070a", font: $("i-font").value,
+      dur: Math.max(1, Number($("i-dur").value) || 5),
+      glow: $("i-glow").checked, typewriter: $("i-tw").checked, particles: $("i-part").checked,
+      scan: $("i-scan").checked, flick: $("i-flick").checked, shake: $("i-shake").checked,
+      logo: $("i-logo").value, media: iState.bgMedia, dim: Number($("i-dim").value) / 100,
+      logoMedia: iState.logoMedia, logoAnim: $("i-limg").checked,
+      imageAsset: ($("i-imgas").value || "").trim(), logoAsset: ($("i-logoas").value || "").trim()
+    };
+  }
+  function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3); }
+
+  function drawIntro(p, tSec) {
+    var c = iCfg(), W = ic.width, H = ic.height;
+    function drawCover(src, sw, sh) {
+      if (!sw || !sh) return;
+      var s = Math.max(W / sw, H / sh), dw = sw * s, dh = sh * s;
+      ictx.drawImage(src, (W - dw) / 2 - 8, (H - dh) / 2 - 8, dw + 16, dh + 16);
+    }
+    ictx.save();
+    if (c.shake && p > 0.08 && p < 0.5) ictx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+    var med = c.media, drew = false;
+    if (med && med.kind === "img" && med.im) {
+      drawCover(med.im, med.im.width, med.im.height);
+      drew = true;
+    } else if (med && med.kind === "gif" && med.frames && med.frames.length) {
+      var t = ((tSec || 0) % med.total + med.total) % med.total, acc = 0, fr = med.frames[0];
+      for (var fi = 0; fi < med.frames.length; fi++) { acc += med.frames[fi].d; if (t <= acc) { fr = med.frames[fi]; break; } }
+      drawCover(fr.bmp, fr.bmp.width, fr.bmp.height);
+      drew = true;
+    } else if (med && med.kind === "video" && med.video && med.video.readyState >= 2) {
+      drawCover(med.video, med.video.videoWidth || 16, med.video.videoHeight || 9);
+      drew = true;
+    }
+    if (!drew) { ictx.fillStyle = c.bg; ictx.fillRect(-8, -8, W + 16, H + 16); }
+    if (drew) { ictx.fillStyle = "rgba(0,0,0," + c.dim + ")"; ictx.fillRect(-8, -8, W + 16, H + 16); }
+    var vg = ictx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.85);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.6)");
+    ictx.fillStyle = vg; ictx.fillRect(-8, -8, W + 16, H + 16);
+    if (c.particles) {
+      if (p === 0 || iState.particles.length === 0 && p < 0.9) iState.particles = [];
+      if (Math.random() < 0.35 && p < 0.9) iState.particles.push({ x: Math.random() * W, y: H + 10, v: 1 + Math.random() * 2.4, s: 1 + Math.random() * 3.2, o: 0.15 + Math.random() * 0.4 });
+      for (var i = iState.particles.length - 1; i >= 0; i--) {
+        var q = iState.particles[i]; q.y -= q.v; q.x += Math.sin(q.y / 60) * 0.7;
+        ictx.globalAlpha = Math.max(0, q.o * (1 - p * 0.8));
+        ictx.fillStyle = c.accent2;
+        ictx.fillRect(q.x, q.y, q.s, q.s);
+        if (q.y < -12) iState.particles.splice(i, 1);
+      }
+      ictx.globalAlpha = 1;
+    }
+    if (c.scan) {
+      ictx.globalAlpha = 0.07;
+      ictx.fillStyle = "#000";
+      for (var y = 0; y < H; y += 5) ictx.fillRect(0, y, W, 2);
+      ictx.globalAlpha = 0.12;
+      ictx.fillStyle = c.accent2;
+      ictx.fillRect(0, (p * H * 2.2 - H * 0.2) % H, W, 2);
+      ictx.globalAlpha = 1;
+    }
+    var aT = ease((p - 0.04) / 0.18), aS = ease((p - 0.3) / 0.2), aF = ease((p - 0.5) / 0.18);
+    var out = ease((p - 0.88) / 0.12);
+    if (c.flick && p > 0.1 && p < 0.6 && Math.random() < 0.08) { aT *= 0.35; aS *= 0.35; }
+    var fnt = FST[c.font] || FST.serif;
+    var logo = (c.logo || "").trim();
+    var lcx = W / 2, lcy = H * (H > W ? 0.2 : 0.24), lr = H * (H > W ? 0.07 : 0.09);
+    var lfr = null;
+    if (c.logoAnim && c.logoMedia) {
+      var lm = c.logoMedia;
+      if (lm.kind === "gif" && lm.frames && lm.frames.length) {
+        var lt2 = ((tSec || 0) % lm.total + lm.total) % lm.total, la2 = 0;
+        for (var lf2 = 0; lf2 < lm.frames.length; lf2++) { la2 += lm.frames[lf2].d; if (lt2 <= la2) { lfr = lm.frames[lf2].bmp; break; } }
+      } else if (lm.kind === "img") lfr = lm.im;
+    }
+    if (lfr && aT > 0) {
+      /* تمايل: دوران يمين/شمال + تلف فوق/تحت */
+      var lang = Math.sin((tSec || 0) * Math.PI * 2 * 0.85) * 0.3;
+      var ldy = Math.sin((tSec || 0) * Math.PI * 2 * 0.55 + 1.1) * H * 0.014;
+      var lw2 = lfr.width || 1, lh2 = lfr.height || 1, ls2 = Math.max(lr * 2 / lw2, lr * 2 / lh2);
+      ictx.save();
+      ictx.globalAlpha = Math.max(0, aT * (1 - out));
+      ictx.translate(lcx, lcy + ldy);
+      ictx.rotate(lang);
+      ictx.beginPath(); ictx.arc(0, 0, lr, 0, 7); ictx.clip();
+      ictx.drawImage(lfr, -lw2 * ls2 / 2, -lh2 * ls2 / 2, lw2 * ls2, lh2 * ls2);
+      ictx.restore();
+      ictx.globalAlpha = Math.max(0, aT * (1 - out));
+      ictx.strokeStyle = c.accent; ictx.lineWidth = 3;
+      ictx.beginPath(); ictx.arc(lcx, lcy + ldy, lr, 0, 7); ictx.stroke();
+    } else if (logo && aT > 0) {
+      ictx.globalAlpha = aT * (1 - out);
+      ictx.strokeStyle = c.accent; ictx.lineWidth = 3;
+      ictx.beginPath(); ictx.arc(lcx, lcy, lr, 0, 7); ictx.stroke();
+      ictx.fillStyle = c.accent;
+      ictx.font = "700 " + Math.round(lr * 0.9) + "px " + fnt;
+      ictx.textAlign = "center"; ictx.textBaseline = "middle";
+      ictx.fillText(logo, lcx, lcy);
+    }
+    var tSize = Math.round(H * (H > W ? 0.13 : 0.17));
+    var txt = c.typewriter ? c.title.slice(0, Math.max(1, Math.round(ease((p - 0.06) / 0.3) * c.title.length))) : c.title;
+    ictx.globalAlpha = Math.max(0, aT * (1 - out));
+    ictx.textAlign = "center"; ictx.textBaseline = "middle";
+    if (c.glow) { ictx.shadowColor = c.accent; ictx.shadowBlur = 34; }
+    ictx.fillStyle = c.accent;
+    ictx.font = "700 " + tSize + "px " + fnt;
+    ictx.fillText(txt, W / 2, H * (H > W ? 0.34 : 0.42));
+    ictx.shadowBlur = 0;
+    var uw = W * 0.24 * ease((p - 0.14) / 0.3);
+    if (uw > 2) {
+      ictx.fillStyle = c.accent; ictx.globalAlpha = Math.max(0, aT * 0.9 * (1 - out));
+      ictx.fillRect(W / 2 - uw / 2, H * (H > W ? 0.42 : 0.52), uw, Math.max(2, H * 0.004));
+    }
+    if (c.sub) {
+      ictx.globalAlpha = Math.max(0, aS * (1 - out));
+      ictx.fillStyle = c.accent2;
+      if (c.glow) { ictx.shadowColor = c.accent2; ictx.shadowBlur = 16; }
+      ictx.font = "500 " + Math.round(H * 0.052) + "px " + fnt;
+      ictx.fillText(c.sub, W / 2, H * (H > W ? 0.5 : 0.6));
+      ictx.shadowBlur = 0;
+    }
+    if (c.foot) {
+      ictx.globalAlpha = Math.max(0, aF * (1 - out));
+      ictx.fillStyle = c.accent2;
+      ictx.font = "400 " + Math.round(H * 0.042) + "px " + fnt;
+      ictx.fillText(c.foot, W / 2, H * 0.9);
+    }
+    var bw = W * 0.42 * ease(p / 0.9);
+    ictx.globalAlpha = 0.9 * (1 - out);
+    ictx.fillStyle = c.accent;
+    ictx.fillRect(W / 2 - bw / 2, H * 0.955, bw, Math.max(2, H * 0.005));
+    if (out > 0) {
+      ictx.globalAlpha = out;
+      ictx.fillStyle = "#000";
+      ictx.fillRect(-8, -8, W + 16, H + 16);
+    }
+    ictx.restore();
+  }
+
+  function drawStatic() {
+    drawIntro(0.62, 0.62 * (Number($("i-dur").value) || 5));
+    $("i-len").textContent = "طول الكود: ~" + GEN.introLua(iCfg()).length + " حرف";
+  }
+  function iLoop(ts) {
+    if (!iState.playing) return;
+    var dur = (Number($("i-dur").value) || 5) * 1000;
+    var p = (ts - iState.t0) / dur;
+    if (p >= 1) { p = 1; drawIntro(1, dur / 1000); iState.playing = false; $("i-play").textContent = "▶️ تشغيل"; return; }
+    drawIntro(p, (ts - iState.t0) / 1000);
+    iState.raf = requestAnimationFrame(iLoop);
+  }
+  function iPlay(fromRec) {
+    cancelAnimationFrame(iState.raf);
+    iState.playing = true;
+    iState.t0 = performance.now();
+    iState.particles = [];
+    var medv = iState.bgMedia;
+    if (medv && medv.kind === "video" && medv.video) {
+      /* فيديو الخلفية يبدأ من صفر مع الانترو — بدل ما يبدأ من نص المقطع (ده اللي كان بيعمل قطع في الأول) */
+      try { medv.video.currentTime = 0; } catch (e) {}
+      var pr = medv.video.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+    $("i-play").textContent = "⏯ شغال...";
+    iState.raf = requestAnimationFrame(iLoop);
+    iState.recording = !!fromRec;
+    $("i-ok").style.display = "none";
+  }
+  $("i-play").addEventListener("click", function () { iPlay(false); });
+  $("i-stop").addEventListener("click", function () { iState.playing = false; cancelAnimationFrame(iState.raf); $("i-play").textContent = "▶️ تشغيل"; });
+  $("i-png").addEventListener("click", function () {
+    drawStatic();
+    var a = document.createElement("a");
+    a.href = ic.toDataURL("image/png");
+    a.download = "intro.png";
+    a.click();
+  });
+  $("i-rec").addEventListener("click", function () {
+    if (iState.recording) return;
+    if (!window.MediaRecorder) { alert("متصفحك ما يدعمش التسجيل — استخدم كروم أو إيدج"); return; }
+    var stream = ic.captureStream(30);
+    var med = iState.bgMedia;
+    var hasAudio = false;
+    function beginRecording() {
+      iState.lastRecHadAudio = hasAudio;
+      var mime = "";
+      var cands = hasAudio
+        ? ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+        : ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+      for (var i = 0; i < cands.length; i++) if (MediaRecorder.isTypeSupported(cands[i])) { mime = cands[i]; break; }
+      var rec, chunks = [];
+      try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { alert("التسجيل مش متاح: " + e.message); return; }
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        var blob = new Blob(chunks, { type: "video/webm" });
+        var url = URL.createObjectURL(blob);
+        var dl = $("i-dl"); dl.href = url; dl.download = "intro.webm"; dl.click();
+        var v = $("i-vid"); v.src = url; v.style.display = "block";
+        $("i-dlvid").style.display = "";
+        iState.recording = false;
+        $("i-ok").style.display = "block";
+      };
+      var dur = (Number($("i-dur").value) || 5) * 1000;
+      /* ارسم أول فريم نظيف قبل ما التسجيل يبدأ — عشان أول فريمين في الملف ميبقوش بقايا من المعاينة القديمة (القطع في الأول) */
+      drawIntro(0, 0);
+      iPlay(true);
+      rec.start();
+      setTimeout(function () { if (rec.state !== "inactive") rec.stop(); }, dur + 80);
+    }
+    if (med && med.kind === "video" && med.video && $("i-snd").checked) {
+      med.video.muted = false;
+      ensureAudio(med.video);
+      /* الـAudioContext لازم يبقى running فعلًا قبل إضافة التراك — وإلا التسجيل بيطلع ملف معطوب */
+      var wire = function () {
+        if (iActx && iActx.state === "running" && med.video.__audDest) {
+          var at = med.video.__audDest.stream.getAudioTracks();
+          if (at.length) { stream.addTrack(at[0]); hasAudio = true; }
+        } else {
+          $("i-vstat").textContent = "⚠️ التسجيل هيطلع صامت — متصفحك قافل الصوت حاليًا (بيشتغل في كروم/إيدج العادي)";
+        }
+        beginRecording();
+      };
+      /* resume ممكن ما يرجعش أبدًا لو مافيش جهاز صوت — سباق مع مؤقت احتياطي */
+      var doneWire = false;
+      var once = function () { if (doneWire) return; doneWire = true; wire(); };
+      if (iActx && iActx.state === "suspended") { iActx.resume().then(once, once); setTimeout(once, 1500); }
+      else once();
+    } else beginRecording();
+  });
+  /* ═══ خلفيات متحركة: GIF/WebP بفريمات + فيديو من رابط (تيك توك أو mp4) ═══ */
+  function decodeAnimFrames(buf, mime) {
+    if (!window.ImageDecoder) return Promise.resolve(null);
+    var dec = new ImageDecoder({ data: buf, type: mime || "image/gif" });
+    return dec.tracks.ready.then(function () {
+      var track = dec.tracks.selectedTrack;
+      if (!track || !track.frameCount) return null;
+      var count = Math.min(track.frameCount, 240), frames = [], total = 0;
+      var chain = Promise.resolve();
+      for (var i = 0; i < count; i++) {
+        (function (idx) {
+          chain = chain.then(function () {
+            return dec.decode({ frameIndex: idx }).then(function (r) {
+              return createImageBitmap(r.image).then(function (bmp) {
+                var d = r.image.duration ? r.image.duration / 1e6 : 0.1;
+                if (r.image.close) r.image.close();
+                total += Math.max(0.02, d);
+                frames.push({ bmp: bmp, d: Math.max(0.02, d) });
+              });
+            });
+          });
+        })(i);
+      }
+      return chain.then(function () { return frames.length ? { frames: frames, total: total } : null; });
+    }).catch(function () { return null; });
+  }
+  function introAnimFromFile(file) {
+    var stat = $("i-vstat");
+    stat.textContent = "⏳ بفك فريمات " + file.name + "...";
+    return file.arrayBuffer().then(function (buf) {
+      return decodeAnimFrames(buf, file.type);
+    }).then(function (res) {
+      if (res) {
+        stopOldMedia();
+        iState.bgMedia = { kind: "gif", frames: res.frames, total: res.total };
+        stat.textContent = "✅ صورة متحركة: " + res.frames.length + " فريم (" + res.total.toFixed(2) + " ثانية)";
+        drawStatic();
+        return "gif";
+      }
+      return new Promise(function (res2) {
+        var rd = new FileReader();
+        rd.onload = function () {
+          var im = new Image();
+          im.onload = function () {
+            stopOldMedia();
+            iState.bgMedia = { kind: "img", im: im };
+            stat.textContent = "⚠️ متصفحك ما يدعمش فك فريمات GIF — اتعرضت أول فريم بس (كروم/إيدج بيفكوها كاملة)";
+            drawStatic();
+            res2("img");
+          };
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }).catch(function (e) {
+      stat.textContent = "❌ " + (e && e.message ? e.message : "فشل فك الصورة");
+      throw e;
+    });
+  }
+  function resolveVideoUrl(raw) {
+    var url = String(raw || "").trim();
+    if (!url) return Promise.reject(new Error("حط الرابط الأول"));
+    if (/tiktok\.com/i.test(url)) {
+      return fetch("https://www.tikwm.com/api/?url=" + encodeURIComponent(url))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.data || (!j.data.play && !j.data.hdplay)) throw new Error("ما قدرناش نستخرج الفيديو من الرابط ده");
+          var play = j.data.hdplay || j.data.play;
+          if (play.charAt(0) === "/") play = "https://www.tikwm.com" + play;
+          return play;
+        });
+    }
+    return Promise.resolve(url);
+  }
+  function fetchVideoBlob(url, onStep) {
+    var tries = [
+      function (u) { return u; },
+      function (u) { return "https://corsproxy.io/?url=" + encodeURIComponent(u); },
+      function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }
+    ];
+    var i = 0;
+    function attempt() {
+      if (i >= tries.length) return Promise.reject(new Error("الرابط محجوب CORS — نزّل الفيديو وارفعه كملف بدل الرابط"));
+      var u = tries[i](url);
+      return fetch(u).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.blob();
+      }).then(function (b) {
+        if (b.size < 20000) throw new Error("الملف صغير مشبوه");
+        return b;
+      }).catch(function (e) {
+        i++;
+        if (onStep) onStep("طريقة " + i + " فشلت (" + (e && e.message ? e.message : "?") + ") — بجرب التالية...");
+        return attempt();
+      });
+    }
+    return attempt();
+  }
+  function videoFromBlob(blob, snd) {
+    return new Promise(function (res, rej) {
+      var v = document.createElement("video");
+      v.loop = true; v.muted = !snd; v.playsInline = true; v.autoplay = true;
+      v.preload = "auto";
+      v.src = URL.createObjectURL(blob);
+      v.onloadeddata = function () {
+        if (snd) ensureAudio(v);
+        v.play().then(null, function () { v.muted = true; });
+        res(v);
+      };
+      v.onerror = function () { rej(new Error("الملف اللي اتحمل مش فيديو صالح")); };
+    });
+  }
+  function introFromUrl(raw) {
+    var stat = $("i-vstat");
+    stat.textContent = "⏳ بجيب الفيديو من الرابط...";
+    return resolveVideoUrl(raw).then(function (url) {
+      stat.textContent = "⏳ بنزّل الفيديو (ممكن ياخد ثواني)...";
+      return fetchVideoBlob(url, function (msg) { stat.textContent = "⏳ " + msg; });
+    }).then(function (blob) {
+      return videoFromBlob(blob, $("i-snd").checked).then(function (v) {
+        stopOldMedia();
+        iState.bgMedia = { kind: "video", video: v };
+        stat.textContent = "✅ الفيديو اشتغل كخلفية متحركة (" + Math.round(blob.size / 1024) + "KB — " + (v.videoWidth || "?") + "×" + (v.videoHeight || "?") + ")";
+        drawStatic();
+        return "video";
+      });
+    }).catch(function (e) {
+      stat.textContent = "❌ " + (e && e.message ? e.message : "فشل التحميل");
+      throw e;
+    });
+  }
+  $("i-img").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () { var im = new Image(); im.onload = function () { stopOldMedia(); iState.bgMedia = { kind: "img", im: im }; $("i-vstat").textContent = "✅ صورة ثابتة: " + f.name; drawStatic(); }; im.src = rd.result; };
+    rd.readAsDataURL(f);
+  });
+  $("i-anim").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (f) introAnimFromFile(f);
+  });
+  $("i-logoim").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var stat = $("i-vstat");
+    stat.textContent = "⏳ بفك فريمات اللوجو " + f.name + "...";
+    f.arrayBuffer().then(function (buf) {
+      return decodeAnimFrames(buf, f.type);
+    }).then(function (res) {
+      if (res) {
+        iState.logoMedia = { kind: "gif", frames: res.frames, total: res.total };
+        stat.textContent = "✅ لوجو متحرك: " + res.frames.length + " فريم — فعّل «🌀 اللوجو صورة»";
+        return null;
+      }
+      return new Promise(function (res2) {
+        var rd = new FileReader();
+        rd.onload = function () {
+          var im = new Image();
+          im.onload = function () {
+            iState.logoMedia = { kind: "img", im: im };
+            stat.textContent = "✅ لوجو صورة ثابتة — فعّل «🌀 اللوجو صورة» وهي هتتمايل";
+            res2();
+          };
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      });
+    }).then(function () {
+      $("i-limg").checked = true;
+      if (!iState.playing) drawStatic();
+    }).catch(function (err) {
+      stat.textContent = "❌ فشل فك اللوجو: " + (err && err.message ? err.message : "?");
+    });
+  });
+  $("i-limg").addEventListener("change", function () { if (!iState.playing) drawStatic(); });
+  $("i-fetch").addEventListener("click", function () { introFromUrl($("i-vurl").value); });
+  $("i-vurl").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); introFromUrl($("i-vurl").value); } });
+  $("i-snd").addEventListener("change", function () {
+    var med = iState.bgMedia;
+    if (!med || med.kind !== "video" || !med.video) {
+      $("i-vstat").textContent = $("i-snd").checked ? "ℹ️ الصوت بيشتغل مع خلفية فيديو (تيك توك/mp4) بس — الـGIF مالوش صوت" : "🔇 الصوت مقفول";
+      return;
+    }
+    var v = med.video;
+    if ($("i-snd").checked) ensureAudio(v);
+    v.muted = !$("i-snd").checked;
+    v.play().catch(function () {});
+    $("i-vstat").textContent = $("i-snd").checked ? "🔊 الصوت شغال — وبيتسجل جوا الـWebM كمان" : "🔇 الصوت مقفول";
+  });
+  $("i-dim").addEventListener("input", function () { $("i-dimv").textContent = $("i-dim").value; if (!iState.playing) drawStatic(); });
+  ["i-title", "i-sub", "i-foot", "i-logo"].forEach(function (id) { $(id).addEventListener("input", function () { if (!iState.playing) drawStatic(); }); });
+  ["i-acc", "i-acc2"].forEach(function (id) { $(id).addEventListener("input", function () { if (!iState.playing) drawStatic(); }); });
+  $("i-preset").addEventListener("change", function () {
+    var pr = PRESETS[$("i-preset").value]; if (!pr) return;
+    $("i-acc").value = pr.accent; $("i-acc2").value = pr.accent2; $("i-font").value = pr.font;
+    $("i-glow").checked = !!pr.glow; $("i-tw").checked = !!pr.tw; $("i-part").checked = !!pr.part;
+    $("i-scan").checked = !!pr.scan; $("i-flick").checked = !!pr.flick; $("i-shake").checked = !!pr.shake;
+    if (!iState.playing) drawStatic();
+  });
+  $("i-asp").addEventListener("change", function () {
+    var sz = ASPECTS[$("i-asp").value] || ASPECTS["16:9"];
+    ic.width = sz[0]; ic.height = sz[1];
+    ic.classList.toggle("portrait", $("i-asp").value === "9:16");
+    iState.particles = [];
+    drawStatic();
+  });
+  $("i-lua").addEventListener("click", function () { openCode(GEN.introLua(iCfg())); });
+  $("i-copy").addEventListener("click", function () {
+    var code = GEN.introLua(iCfg());
+    navigator.clipboard.writeText(code).then(function () {
+      $("i-cok").style.display = "block";
+      setTimeout(function () { $("i-cok").style.display = "none"; }, 2600);
+    }, function () {
+      fallbackCopyCode(code);
+      $("i-cok").style.display = "block";
+      setTimeout(function () { $("i-cok").style.display = "none"; }, 2600);
+    });
+  });
+
+  /* ═══ القالب ═══ */
+  function setTpl(t) {
+    state.tpl = t;
+    $("grp-side").hidden = t !== "sidebar";
+    $("grp-cinema").hidden = t !== "cinema";
+    $("grp-panel").hidden = t !== "panel";
+    ["tpl-sidebar", "tpl-cinema", "tpl-panel"].forEach(function (id) { $(id).classList.remove("on"); });
+    $("tpl-" + t).classList.add("on");
+    apply();
+    play();
+  }
+  $("h-tpl").addEventListener("change", function () { setTpl(this.value); });
+
+  /* ═══ تشغيل أولي + hooks للفحص ═══ */
+  renderChips($("h-sides"), state.side);
+  renderChips($("h-scrs"), state.scripts);
+  renderChips($("h-scrs2"), state.scripts2);
+  setTpl("sidebar");
+  drawStatic();
+
+  window.__HUB_STUDIO = {
+    cfg: cfg, buildLua: buildLua, apply: apply, play: play, setTpl: setTpl, state: state,
+    iCfg: iCfg, introLuaCode: function () { return GEN.introLua(iCfg()); }, introPlay: iPlay, introDraw: drawStatic, iState: iState
+  };
+})();
+
+</script>
+</body>
+</html>
